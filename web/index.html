@@ -365,7 +365,9 @@ const newCode = () => 'Booking Web '+(seq++);
 const codeNum = id => +(String(id).match(/\d+$/)||[0])[0];
 
 const DEFAULT_HOLIDAYS = ['2026-11-01','2026-12-06','2026-12-08','2026-12-25','2026-12-26','2027-01-01','2027-01-06','2027-03-26','2027-03-29','2027-05-01','2027-06-24','2027-08-15','2027-09-11','2027-10-12','2027-11-01','2027-12-06','2027-12-08','2027-12-25','2027-12-26'];
-const DEFAULT_SETTINGS = {notifyEmails:['central@ejemplo.com','gerencia@ejemplo.com'],nightFrom:'20:00',nightTo:'08:00',nightWeekends:true,holidays:DEFAULT_HOLIDAYS,vehiclesTxt:DEFAULT_VEHICLES,transferMinDays:5,transferHours:48,discountsOn:true,discountRound:6,discountSingle:3,deposit:20,tarifas:DEFAULT_TARIFAS,extras:DEFAULT_EXTRAS};
+const DEFAULT_SETTINGS = {notifyEmails:['central@ejemplo.com','gerencia@ejemplo.com'],nightFrom:'20:00',nightTo:'08:00',nightWeekends:true,holidays:DEFAULT_HOLIDAYS,vehiclesTxt:DEFAULT_VEHICLES,transferMinDays:5,transferHours:48,mail:{
+  iban:'ES91 2100 0418 4502 0005 1332',holder:'Taxi Santa Susanna',to:'reservas@ejemplo.com',privacyUrl:'https://ejemplo.com/privacidad',legalUrl:'https://ejemplo.com/aviso-legal',reviewHours:2,
+  helpUrl:'https://nueva.taxisantasusanna.com/ayuda/#reservas'},discountsOn:true,discountRound:6,discountSingle:3,deposit:20,tarifas:DEFAULT_TARIFAS,extras:DEFAULT_EXTRAS};
 
 function Stepper({id,value,onChange,min=0,max=8,label}){
   return <div className="inline-flex items-center rounded-full border border-line bg-surface" role="group" aria-label={label}>
@@ -466,7 +468,7 @@ function VehIcon({kind,className='',h}){const v=VEH_FA[kind]||VEH_FA.taxi; const
 const TRIP_I={"a1":[640,"<path fill=\"#F3C800\" d=\"M32 448h576a32 32 0 0 1 0 64H32a32 32 0 0 1 0-64\"/><g class=\"mv\"><path fill=\"currentColor\" d=\"M.3 166.9L0 68c0-10.3 9.5-17.9 19.5-15.7l35.6 7.9c10.6 2.3 19.2 9.9 23 20L96 128l127.3 37.6l-41.5-145.2C178.9 10.2 186.6 0 197.2 0h40.1c11.6 0 22.2 6.2 27.9 16.3l109 193.8l107.2 31.7c15.9 4.7 30.8 12.5 43.7 22.8l34.4 27.6c24 19.2 18.1 57.3-10.7 68.2c-41.2 15.6-86.2 18.1-128.8 7l-298.3-77.6c-11.1-2.9-21.2-8.7-29.3-16.9L9.5 189.4c-5.9-6-9.3-14.1-9.3-22.5zM128 368a32 32 0 1 1 64 0a32 32 0 1 1-64 0M256 352a32 32 0 1 1 0 64a32 32 0 1 1 0-64\"/></g>"],"a2":[640,"<path fill=\"#F3C800\" d=\"M32 448h576a32 32 0 0 1 0 64H32a32 32 0 0 1 0-64\"/><g class=\"mv\"><path fill=\"currentColor\" d=\"M381 114.9L186.1 41.8c-16.7-6.2-35.2-5.3-51.1 2.7L89.1 67.4C78 73 77.2 88.5 87.6 95.2l146.9 94.5L136 240l-58.2-25.9c-8.7-3.9-18.8-3.7-27.3.6l-32.2 16.1c-9.3 4.7-11.8 16.8-5 24.7l73.1 85.3c6.1 7.1 15 11.2 24.3 11.2h137.7c5 0 9.9-1.2 14.3-3.4l272.9-136.4c46.5-23.3 82.5-63.3 100.8-112C645.9 75 627.2 48 600.2 48h-57.4c-20.2 0-40.2 4.8-58.2 14z\"/></g>"],"p1":[640,"<path class=\"u\" fill=\"#F3C800\" d=\"M60 188h72v72H60zM188 284h72v72h-72zM348 60h72v72h-72zM348 268h72v72h-72zM508 252h72v72h-72z\"/><path fill=\"currentColor\" d=\"M480 48c0-26.5-21.5-48-48-48h-96c-26.5 0-48 21.5-48 48v48h-64V24c0-13.3-10.7-24-24-24s-24 10.7-24 24v72h-64V24c0-13.3-10.7-24-24-24S64 10.7 64 24v72H48c-26.5 0-48 21.5-48 48v320c0 26.5 21.5 48 48 48h544c26.5 0 48-21.5 48-48V240c0-26.5-21.5-48-48-48H480zm96 320v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16m-336 48h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16m-112-16c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16zm432-144c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16zm-304-80v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16m-144-16c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16zm144 144c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16zm-144 16H80c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16m304-48v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16M400 64c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16V80c0-8.8 7.2-16 16-16zm16 112v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16\"/>"],"p2":[640,"<path class=\"u\" fill=\"#F3C800\" d=\"M60 188h72v72H60zM188 284h72v72h-72zM348 60h72v72h-72zM348 268h72v72h-72zM508 252h72v72h-72z\"/><path fill=\"currentColor\" d=\"M480 48c0-26.5-21.5-48-48-48h-96c-26.5 0-48 21.5-48 48v48h-64V24c0-13.3-10.7-24-24-24s-24 10.7-24 24v72h-64V24c0-13.3-10.7-24-24-24S64 10.7 64 24v72H48c-26.5 0-48 21.5-48 48v320c0 26.5 21.5 48 48 48h544c26.5 0 48-21.5 48-48V240c0-26.5-21.5-48-48-48H480zm96 320v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16m-336 48h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16m-112-16c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16zm432-144c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16zm-304-80v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16m-144-16c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16zm144 144c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16zm-144 16H80c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16m304-48v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16M400 64c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16V80c0-8.8 7.2-16 16-16zm16 112v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16\"/>"],"t1":[448,"<circle class=\"u\" cx=\"224\" cy=\"336\" r=\"50\" fill=\"#F3C800\"/><path fill=\"currentColor\" d=\"M96 0C43 0 0 43 0 96v256c0 48 35.2 87.7 81.1 94.9l-46 46c-7 7-2 19.1 7.9 19.1h39.7c8.5 0 16.6-3.4 22.6-9.4L160 448h128l54.6 54.6c6 6 14.1 9.4 22.6 9.4h39.7c10 0 15-12.1 7.9-19.1l-46-46c46-7.1 81.1-46.9 81.1-94.9V96c0-53-43-96-96-96zM64 96c0-17.7 14.3-32 32-32h256c17.7 0 32 14.3 32 32v96c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32zm160 192a48 48 0 1 1 0 96a48 48 0 1 1 0-96\"/>"],"t2":[448,"<path fill=\"currentColor\" d=\"M96 0C43 0 0 43 0 96v256c0 48 35.2 87.7 81.1 94.9l-46 46c-7 7-2 19.1 7.9 19.1h39.7c8.5 0 16.6-3.4 22.6-9.4L160 448h128l54.6 54.6c6 6 14.1 9.4 22.6 9.4h39.7c10 0 15-12.1 7.9-19.1l-46-46c46-7.1 81.1-46.9 81.1-94.9V96c0-53-43-96-96-96z\"/><path fill=\"#fff\" d=\"M88 80h104v112H88zM256 80h104v112H256z\"/><g fill=\"#fff\"><circle cx=\"108\" cy=\"336\" r=\"40\"/><circle cx=\"340\" cy=\"336\" r=\"40\"/></g><g class=\"u\" fill=\"#E5352B\"><circle cx=\"108\" cy=\"336\" r=\"40\"/><circle cx=\"340\" cy=\"336\" r=\"40\"/></g>"],"b1":[576,"<g class=\"u\" fill=\"#F3C800\"><circle cx=\"144\" cy=\"368\" r=\"34\"/><circle cx=\"432\" cy=\"368\" r=\"34\"/></g><path fill=\"currentColor\" d=\"M288 0c134.4 0 224 35.2 224 80v48c17.7 0 32 14.3 32 32v64c0 17.7-14.3 32-32 32v160c0 17.7-14.3 32-32 32v32c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-32H192v32c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-32c-17.7 0-32-14.3-32-32V256c-17.7 0-32-14.3-32-32v-64c0-17.7 14.3-32 32-32V80c0-44.8 89.6-80 224-80M128 160v96c0 17.7 14.3 32 32 32h112V128H160c-17.7 0-32 14.3-32 32m176 128h112c17.7 0 32-14.3 32-32v-96c0-17.7-14.3-32-32-32H304zM144 400a32 32 0 1 0 0-64a32 32 0 1 0 0 64m288 0a32 32 0 1 0 0-64a32 32 0 1 0 0 64M384 80c0-8.8-7.2-16-16-16H208c-8.8 0-16 7.2-16 16s7.2 16 16 16h160c8.8 0 16-7.2 16-16\"/>"],"b2":[576,"<path fill=\"currentColor\" d=\"M288 0c134.4 0 224 35.2 224 80v48c17.7 0 32 14.3 32 32v64c0 17.7-14.3 32-32 32v160c0 17.7-14.3 32-32 32v32c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-32H192v32c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-32c-17.7 0-32-14.3-32-32V256c-17.7 0-32-14.3-32-32v-64c0-17.7 14.3-32 32-32V80c0-44.8 89.6-80 224-80\"/><path fill=\"#fff\" d=\"M160 96h256a24 24 0 0 1 24 24v84a24 24 0 0 1-24 24H160a24 24 0 0 1-24-24v-84a24 24 0 0 1 24-24M228 300h120v26H228zM228 350h120v26H228z\"/><g fill=\"#fff\"><circle cx=\"150\" cy=\"338\" r=\"40\"/><circle cx=\"426\" cy=\"338\" r=\"40\"/></g><g class=\"u\" fill=\"#E5352B\"><circle cx=\"150\" cy=\"338\" r=\"40\"/><circle cx=\"426\" cy=\"338\" r=\"40\"/></g>"],"s1":[576,"<path class=\"u\" fill=\"#F3C800\" d=\"M155 124h266v100l-133-46-133 46z\"/><path fill=\"currentColor\" d=\"M192 32c0-17.7 14.3-32 32-32h128c17.7 0 32 14.3 32 32v32h48c26.5 0 48 21.5 48 48v128l44.4 14.8c23.1 7.7 29.5 37.5 11.5 53.9l-101 92.6c-16.2 9.4-34.7 15.1-50.9 15.1c-19.6 0-40.8-7.7-59.2-20.3c-22.1-15.5-51.6-15.5-73.7 0c-17.1 11.8-38 20.3-59.2 20.3c-16.2 0-34.7-5.7-50.9-15.1L40 308.7c-18-16.5-11.6-46.2 11.5-53.9L96 240V112c0-26.5 21.5-48 48-48h48zm-32 186.7l107.8-35.9c13.1-4.4 27.3-4.4 40.5 0L416 218.7V128H160zm146.5 203.2c22.5 15.5 50 26.1 77.5 26.1c26.9 0 55.4-10.8 77.4-26.1c11.9-8.5 28.1-7.8 39.2 1.7c14.4 11.9 32.5 21 50.6 25.2c17.2 4 27.9 21.2 23.9 38.4s-21.2 27.9-38.4 23.9c-24.5-5.7-44.9-16.5-58.2-25c-29 15.6-61.5 25.9-94.5 25.9c-31.9 0-60.6-9.9-80.4-18.9c-5.8-2.7-11.1-5.3-15.6-7.7c-4.5 2.4-9.7 5.1-15.6 7.7c-19.8 9-48.5 18.9-80.4 18.9c-33 0-65.5-10.3-94.5-25.8c-13.4 8.4-33.7 19.3-58.2 25c-17.2 4-34.4-6.7-38.4-23.9s6.7-34.4 23.9-38.4c18.1-4.2 36.2-13.3 50.6-25.2c11.1-9.4 27.3-10.1 39.2-1.7c22.1 15.2 50.5 26 77.4 26c27.5 0 55-10.6 77.5-26.1c11.1-7.9 25.9-7.9 37 0\"/>"],"s2":[576,"<path fill=\"currentColor\" d=\"M224 0h128c17.700 0 32 14.300 32 32v32h48c26.500 0 48 21.500 48 48v112H96V112c0-26.500 21.500-48 48-48h48V32c0-17.700 14.300-32 32-32M76 240h424c20 0 34 19 29 38l-24 84c-5 17-35 33-70 39.300c-16.200 9.400-34.700 15.100-50.900 15.100c-19.600 0-40.800-7.700-59.200-20.300c-22.100-15.500-51.600-15.500-73.700 0c-17.100 11.800-38 20.300-59.200 20.300c-16.200 0-34.700-5.700-50.900-15.100c-35-6.300-65-22.300-70-39.300l-24-84c-5-19 9-38 29-38\"/><path fill=\"currentColor\" d=\"M306.5 421.9c22.5 15.5 50 26.1 77.5 26.1c26.9 0 55.4-10.8 77.4-26.1c11.9-8.5 28.1-7.8 39.2 1.7c14.4 11.9 32.5 21 50.6 25.2c17.2 4 27.9 21.2 23.9 38.4s-21.2 27.9-38.4 23.9c-24.5-5.7-44.9-16.5-58.2-25c-29 15.6-61.5 25.9-94.5 25.9c-31.9 0-60.6-9.9-80.4-18.9c-5.8-2.7-11.1-5.3-15.6-7.7c-4.5 2.4-9.7 5.1-15.6 7.7c-19.8 9-48.5 18.9-80.4 18.9c-33 0-65.5-10.3-94.5-25.8c-13.4 8.4-33.7 19.3-58.2 25c-17.2 4-34.4-6.7-38.4-23.9s6.7-34.4 23.9-38.4c18.1-4.2 36.2-13.3 50.6-25.2c11.1-9.4 27.3-10.1 39.2-1.7c22.1 15.2 50.5 26 77.4 26c27.5 0 55-10.6 77.5-26.1c11.1-7.9 25.9-7.9 37 0\"/><path fill=\"#fff\" d=\"M152 120h64v56h-64zM256 120h64v56h-64zM360 120h64v56h-64z\"/><g fill=\"#fff\"><circle cx=\"138\" cy=\"310\" r=\"36\"/><circle cx=\"438\" cy=\"310\" r=\"36\"/></g><g class=\"u\" fill=\"#E5352B\"><circle cx=\"138\" cy=\"310\" r=\"36\"/><circle cx=\"438\" cy=\"310\" r=\"36\"/></g>"]};
 const TRIP_PIN='<div class="w"><svg viewBox="0 0 384 512" width="20" height="27" aria-hidden="true"><path fill="currentColor" d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0M192 128a64 64 0 1 1 0 128a64 64 0 1 1 0-128"/></svg></div>';
 const TRIP_RING='<div class="w"><svg viewBox="0 0 20 27" width="20" height="27" aria-hidden="true"><circle cx="10" cy="17" r="7" fill="none" stroke="currentColor" stroke-width="4.5"/></svg></div>';
-const TRIP_DEFS='<symbol id="tss-qc" viewBox="0 -32 640 512"><path fill="#F3C800" d="M214 16V-8c0-12.2 9.8-22 22-22h56c12.2 0 22 9.8 22 22v24z"/><path fill="currentColor" d="M171.3 96H224v96H111.3l30.4-75.9C146.5 104 158.2 96 171.3 96M272 192V96h81.2c9.7 0 18.9 4.4 25 12l67.2 84zm256.2 1l-100-125c-18.2-22.8-45.8-36-75-36H171.3C132 32 96.7 55.9 82.2 92.3L40.6 196.4C16.8 205.8 0 228.9 0 256v112c0 17.7 14.3 32 32 32h33.3c7.6 45.4 47.1 80 94.7 80s87.1-34.6 94.7-80h130.7c7.6 45.4 47.1 80 94.7 80s87.1-34.6 94.7-80h33.3c17.7 0 32-14.3 32-32v-48c0-65.2-48.8-119-111.8-127zm-93.5 175a48 48 0 1 1 90.5 32a48 48 0 1 1-90.5-32M160 336a48 48 0 1 1 0 96a48 48 0 1 1 0-96"/></symbol><symbol id="tss-qv" viewBox="0 32 640 448"><path fill="currentColor" d="M64 104v88h96V96H72c-4.4 0-8 3.6-8 8m482 88l-80.9-96H384v96zm-226 0V96h-96v96zm272 192h-16c0 53-43 96-96 96s-96-43-96-96H256c0 53-43 96-96 96s-96-43-96-96H48c-26.5 0-48-21.5-48-48V104c0-39.8 32.2-72 72-72h393.1c18.9 0 36.8 8.3 49 22.8L625 186.5c9.7 11.5 15 26.1 15 41.2V336c0 26.5-21.5 48-48 48m-64 0a48 48 0 1 0-96 0a48 48 0 1 0 96 0m-368 48a48 48 0 1 0 0-96a48 48 0 1 0 0 96"/></symbol>';
+const TRIP_DEFS='<symbol id="tss-qc" viewBox="0 -32 640 512"><path fill="#F3C800" d="M214 16V-8c0-12.2 9.8-22 22-22h56c12.2 0 22 9.8 22 22v24z"/><path fill="currentColor" d="M171.3 96H224v96H111.3l30.4-75.9C146.5 104 158.2 96 171.3 96M272 192V96h81.2c9.7 0 18.9 4.4 25 12l67.2 84zm256.2 1l-100-125c-18.2-22.8-45.8-36-75-36H171.3C132 32 96.7 55.9 82.2 92.3L40.6 196.4C16.8 205.8 0 228.9 0 256v112c0 17.7 14.3 32 32 32h33.3c7.6 45.4 47.1 80 94.7 80s87.1-34.6 94.7-80h130.7c7.6 45.4 47.1 80 94.7 80s87.1-34.6 94.7-80h33.3c17.7 0 32-14.3 32-32v-48c0-65.2-48.8-119-111.8-127zm-93.5 175a48 48 0 1 1 90.5 32a48 48 0 1 1-90.5-32M160 336a48 48 0 1 1 0 96a48 48 0 1 1 0-96"/><path fill="#F3C800" d="M598 262h30c8 10 12 24 12 40h-42a12 12 0 0 1-12-12v-16a12 12 0 0 1 12-12z"/><path fill="#E5352B" d="M0 262h22a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H0z"/></symbol><symbol id="tss-qv" viewBox="0 32 640 448"><path fill="currentColor" d="M64 104v88h96V96H72c-4.4 0-8 3.6-8 8m482 88l-80.9-96H384v96zm-226 0V96h-96v96zm272 192h-16c0 53-43 96-96 96s-96-43-96-96H256c0 53-43 96-96 96s-96-43-96-96H48c-26.5 0-48-21.5-48-48V104c0-39.8 32.2-72 72-72h393.1c18.9 0 36.8 8.3 49 22.8L625 186.5c9.7 11.5 15 26.1 15 41.2V336c0 26.5-21.5 48-48 48m-64 0a48 48 0 1 0-96 0a48 48 0 1 0 96 0m-368 48a48 48 0 1 0 0-96a48 48 0 1 0 0 96"/></symbol>';
 const tripIc=k=>`<div class="w"><svg viewBox="0 0 ${TRIP_I[k][0]} 512" width="${Math.round(TRIP_I[k][0]/16)}" height="32" aria-hidden="true">${TRIP_I[k][1]}</svg></div>`;
 const TRIP_CAR={taxi:['tss-qc',42,34],van:['tss-qv',42,29],vang:['tss-qv',48,34]};
 const trKind=l=>/^Aeropuerto/.test(l)?'a':/^Estació BUS del Nord$/.test(l)?'b':/^(Barcelona Sants|Estació Girona AVE)$/.test(l)?'t':/^Port de Barcelona$/.test(l)?'s':'p';
@@ -474,6 +476,7 @@ const mkLegs=(id,kind,inn,a,b,round,ra,rb)=>{const l=[{k:id+'-'+kind+(inn?1:2),k
 const otherLegs=(ma,mb,round)=>{const A=placeName(ma.label),B=placeName(mb.label), sa=ma.type==='ss', sb=mb.type==='ss'; let kind,inn;
   if(sa&&sb){kind='l';inn=true} else if(!sa){kind=trKind(ma.label);inn=true} else {kind=trKind(mb.label);inn=false}
   return mkLegs(ma.key+'-'+mb.key,kind,inn,A,B,round,B,A)};
+const noSplit=n=>{const m=/^(.*\S)\s+(\([^)]*\))$/.exec(n||''); return m?<>{m[1]} <span className="whitespace-nowrap">{m[2]}</span></>:n};
 function TripLeg({leg,veh}){
   const root=useRef(null),ra=useRef(null),rb=useRef(null),rc=useRef(null),rp=useRef(null),run=useRef([]),done=useRef(null);
   const [seen,setSeen]=useState(false);
@@ -507,20 +510,20 @@ function TripLeg({leg,veh}){
       else if(K!=='p'){ go(T,[{transform:'none',opacity:1},{opacity:1,offset:.88},{transform:'translateY(-26px) scale(.12)',opacity:0}],v,2000,'cubic-bezier(.5,0,.6,1)'); back(T,v) }
     }
   }
-  return <div ref={root} className="tss-leg overflow-hidden rounded-xl border border-line bg-surface px-[18px] pb-3.5 pt-[34px]">
+  return <div ref={root} className="tss-leg overflow-hidden rounded-xl border border-line bg-surface px-[18px] pb-3.5 pt-[18px] sm:pt-[34px]">
     <div className="flex items-end gap-[14px] text-brandstrong" aria-hidden="true">
       <div ref={ra} className="flex-none" dangerouslySetInnerHTML={{__html:left}}/>
       <div className="relative h-11 flex-1"><div className="absolute bottom-0 left-0 right-0 h-[3px] rounded-sm bg-line"/><div ref={rp} className="absolute bottom-0 left-0 h-[3px] w-[21px] rounded-sm bg-[#F3C800]"/>
         <div ref={rc} className="absolute bottom-[3px] left-0" style={{'--vw':car[1]+'px'}}><svg width={car[1]} height={car[2]} aria-hidden="true"><use href={'#'+car[0]}/></svg></div></div>
       <div ref={rb} className="flex-none" dangerouslySetInnerHTML={{__html:right}}/>
     </div>
-    <div className="mt-2 grid grid-cols-2 gap-3 text-[14px] font-semibold leading-tight text-ink"><span className="min-w-0 break-words">{leg.a}</span><span className="min-w-0 break-words text-right">{leg.b}</span></div>
+    <div className="mt-2 flex justify-between gap-3 text-[14px] font-semibold leading-tight text-ink"><span className="min-w-0 break-words" style={{flexShrink:(leg.a||'').length>16?1:0}}>{noSplit(leg.a)}</span><span className="min-w-0 break-words text-right" style={{flexShrink:(leg.b||'').length>16?1:0}}>{noSplit(leg.b)}</span></div>
   </div>;
 }
 function TripDraw({legs,veh,cars,dur,info,price,sub,srLabel}){
   return <div id="f-resumen-viaje" data-viaje="1" className="rounded-xl bg-sunken p-3.5">
     <span className="sr-only">{srLabel}</span>
-    {legs.map((l,i)=><div key={i} className={i?'mt-3':''}>{legs.length>1&&<div className="mb-1 text-[13px] font-semibold text-muted">{i?tx.retTitle:tt('Ida')}</div>}<TripLeg leg={l} veh={veh}/></div>)}
+    {legs.map((l,i)=><div key={i} className={i?'mt-2 sm:mt-3':''}>{legs.length>1&&<div className="mb-0.5 text-[13px] font-semibold text-muted sm:mb-1">{i?tx.retTitle:tt('Ida')}</div>}<TripLeg leg={l} veh={veh}/></div>)}
     {(dur||info||price)&&<div className="mt-3 flex items-end justify-between gap-3">
       <div className="min-w-0 text-[13px] leading-snug text-ink">{dur&&<span className="mr-1.5 inline-flex items-center gap-1"><I.Clock size={13}/>{dur} ·</span>}<span>{info}{cars>1?` · ${cars} ${tt('coches')}`:''}</span></div>
       <div className="shrink-0 text-right">{price}{sub&&<div id="f-resumen-online" className="text-[13px] font-semibold leading-tight text-ink">{sub}</div>}</div>
@@ -544,7 +547,7 @@ const emptyForm = () => ({ss:null,retSs:undefined,oFrom:'',oTo:'',oRet:undefined
 
 const LANG = (()=>{try{const l=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();return ['es','ca','en'].includes(l)?l:'es'}catch(e){return 'es'}})();
 const LOCALES = {es:'es-ES',ca:'ca-ES',en:'en-GB'};
-const I18N = {'Quitar':['Treure','Remove'],
+const I18N = {'Ver los otros correos':['Veure els altres correus','See the other emails'],'Con los datos de esta misma reserva. La demostración no envía nada.':['Amb les dades d\'aquesta mateixa reserva. La demostració no envia res.','With the details of this same booking. The demo does not send anything.'],'Vista previa':['Vista prèvia','Preview'],'No se ha podido crear el PDF. Inténtalo otra vez o llámanos al 937 67 85 71.':['No s\'ha pogut crear el PDF. Torna-ho a provar o truca\'ns al 937 67 85 71.','The PDF could not be created. Please try again or call us on 937 67 85 71.'],'Quitar':['Treure','Remove'],
   'Añadir':['Afegir','Add'],
   'Borrar':['Esborrar','Clear'],
   'Coincidencias':['Coincidències','Matches'],
@@ -980,7 +983,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
       cars:q?q.cars.map(vehLabel):[],whatsapp:f.wa==='yes',
       extras:f.extras,petCarrier:f.extras.mascota>0?f.petCarrier:null,wheelFoldable:f.extras.ruedas>0?f.wheelFoldable:null,help:!!f.help,otro:f.extras.otro>0?f.otroTxt.trim():'',flight:flightOnOut?f.flight.trim():'',name:f.name.trim(),phone:tel.startsWith('+')?tel:(f.prefix+' '+tel).trim(),email:f.email.trim(),
       notes:[f.extras.parada&&f.stopWhere.trim()?`Parada adicional: ${f.stopWhere.trim()}.`:'',f.extras.ruedas&&!f.wheelFoldable?'Silla de ruedas NO plegable: buscar taxi con rampa.':'',f.notes.trim()].filter(Boolean).join(' '),
-      lang:LANG.toUpperCase(),payment:f.payment,
+      lang:LANG.toUpperCase(),payment:f.payment,grandTotal:q?q.total:0,nCars:nCars,comments:f.notes.trim(),stopWhere:f.extras.parada?f.stopWhere.trim():'',qd:{f:{...f,plan:'full'},trip},
       paid:false,status:'nueva',roundTrip:f.roundTrip,retDate:f.roundTrip?f.retDate:null,retTime:f.roundTrip?f.retTime:null,
       retSs:f.roundTrip?(noTariff?retPlace.trim():retSs.label):null,retFlight:flightOnRet?f.retFlight.trim():'',
       total:q?q.out.price+(f.roundTrip?q.extras/2:q.extras):0,night:q?q.out.night:false,fare:q?q.out.kind:null,log:[{at:now,text:'Reserva recibida desde la web'}]};
@@ -994,10 +997,10 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
       const trip0=new Date(f.date+'T'+f.time).getTime();
       const expiresAt=Math.min(open&&!open.expired?open.expiresAt:Date.now()+7*864e5,trip0);
       const {tarifas,extras,vehiclesTxt,nightFrom,nightTo,nightWeekends,holidays,discountsOn,discountRound,discountSingle,deposit}=settings;
-      writeQuote(token,{f,trip,expiresAt,total:q.total,ids:list.map(x=>x.id),done:false,snap:{tarifas,extras,vehiclesTxt,nightFrom,nightTo,nightWeekends,holidays,discountsOn,discountRound,discountSingle,deposit}});
+      writeQuote(token,{f:{...f,plan:'full'},trip,expiresAt,total:q.total,ids:list.map(x=>x.id),done:false,snap:{tarifas,extras,vehiclesTxt,nightFrom,nightTo,nightWeekends,holidays,discountsOn,discountRound,discountSingle,deposit}});
       list.forEach(x=>{x.quote=token;x.log.push({at:now,text:'Guardada y enviada al cliente por email para confirmar y pagar'})});
       onCreate(list,oldIds); if(open){clearQuoteURL();setQt(null)}
-      setSent({token,expiresAt,id:b.id}); window.scrollTo(0,0); return;
+      setSent({token,expiresAt,id:b.id,b}); window.scrollTo(0,0); return;
     }
     setPaying({amount:m=>payOf(q.total,f.roundTrip,plan,m,settings,nCars),finish:m=>{const pd=payOf(q.total,f.roundTrip,plan,m,settings,nCars), tr=m==='Transferencia';b.pay=pd;list.forEach(x=>{x.pay=pd;x.paid=!tr;x.payMethod=m;if(tr)x.payDeadline=Date.now()+settings.transferHours*36e5;x.log.push({at:new Date().toISOString(),text:tr?'Ha elegido transferencia: pendiente de recibir el pago':`Pagado con ${m} (pedido de WooCommerce)`},{at:new Date().toISOString(),text:'Email enviado al cliente y email de la reserva a la central'})});finish();}}); window.scrollTo(0,0);
   }
@@ -1342,7 +1345,7 @@ const MAIL_TXT = {
     subjAsk:id=>`Solicitud de precio · ${id}`,introAsk:'Hemos recibido tu solicitud. Te enviaremos el precio por email; todavía no tienes que pagar nada. Estos son los datos:',
     subjPend:id=>`Tu reserva está pendiente de pago · ${id}`,introPend:'Hemos recibido tu reserva, pero todavía no está pagada. Si no se completa el pago en 60 minutos, se cancelará sola. Estos son los datos:',
     paid:'Pagado',paidNow:'Pagado ahora',cust:'dirección escrita por ti',tot:'Total del viaje',car:'Queda por pagar en el coche',toPay:'Importe a pagar',toTransfer:'A pagar por transferencia',iban:'Por confirmar',
-    code:'Número de reserva',pick:'Recogida',at:'a las',from:'Desde',to:'Hasta',ret:'Vuelta',pax:'Pasajeros',bags:'Bultos',extras:'Extras',none:'ninguno',flight:'Vuelo',incl:'peajes, IVA y propinas incluidos',meet:'Te esperamos en llegadas con un cartel con tu nombre.',askFlight:'Responde a este email con tu número de vuelo y lo seguiremos por si se retrasa.',change:'Puedes cambiar o cancelar sin coste hasta 3 horas antes: responde a este email o llámanos al 937 67 85 71.',bye:'Gracias por viajar con nosotros.'},
+    code:'Número de reserva',pick:'Recogida',at:'a las',from:'Desde',to:'Hasta',ret:'Vuelta',pax:'Pasajeros',bags:'Bultos',extras:'Extras',none:'ninguno',flight:'Vuelo',meet:'Te esperamos en llegadas con un cartel con tu nombre.',askFlight:'Responde a este email con tu número de vuelo y lo seguiremos por si se retrasa.',change:'Puedes cambiar o cancelar sin coste hasta 3 horas antes: responde a este email o llámanos al 937 67 85 71.',bye:'Gracias por viajar con nosotros.'},
   ca:{lang:'Català',hi:'Hola',
     subjPaid:id=>`Hem rebut el teu pagament · ${id}`,introPaid:'Hem rebut el teu pagament. Et confirmem la reserva per email en breu. Aquestes són les dades:',
     subjTr:id=>`La teva reserva està pendent de pagament · ${id}`,introTr:(h,d)=>`Hem rebut la teva sol·licitud de reserva i està pendent de pagament. Tens ${h} hores per fer la transferència${d?`, fins al ${d}`:''}. Si no rebem el pagament, la reserva es cancel·la sola. Quan ens arribi, et confirmem la reserva per email. Aquestes són les dades:`,
@@ -1351,7 +1354,7 @@ const MAIL_TXT = {
     subjAsk:id=>`Sol·licitud de preu · ${id}`,introAsk:'Hem rebut la teva sol·licitud. T\'enviarem el preu per email; encara no has de pagar res. Aquestes són les dades:',
     subjPend:id=>`La teva reserva està pendent de pagament · ${id}`,introPend:'Hem rebut la teva reserva, però encara no està pagada. Si no es completa el pagament en 60 minuts, es cancel·larà sola. Aquestes són les dades:',
     paid:'Pagat',paidNow:'Pagat ara',cust:'adreça escrita per tu',tot:'Total del viatge',car:'Queda per pagar al cotxe',toPay:'Import a pagar',toTransfer:'A pagar per transferència',iban:'Per confirmar',
-    code:'Número de reserva',pick:'Recollida',at:'a les',from:'Des de',to:'Fins a',ret:'Tornada',pax:'Passatgers',bags:'Embalums',extras:'Extres',none:'cap',flight:'Vol',incl:'peatges, IVA i propines inclosos',meet:'T\'esperem a arribades amb un cartell amb el teu nom.',askFlight:'Respon a aquest email amb el teu número de vol i el seguirem per si es retarda.',change:'Pots canviar o cancel·lar sense cost fins a 3 hores abans: respon aquest email o truca\'ns al 937 67 85 71.',bye:'Gràcies per viatjar amb nosaltres.'},
+    code:'Número de reserva',pick:'Recollida',at:'a les',from:'Des de',to:'Fins a',ret:'Tornada',pax:'Passatgers',bags:'Embalums',extras:'Extres',none:'cap',flight:'Vol',meet:'T\'esperem a arribades amb un cartell amb el teu nom.',askFlight:'Respon a aquest email amb el teu número de vol i el seguirem per si es retarda.',change:'Pots canviar o cancel·lar sense cost fins a 3 hores abans: respon aquest email o truca\'ns al 937 67 85 71.',bye:'Gràcies per viatjar amb nosaltres.'},
   en:{lang:'English',hi:'Hello',
     subjPaid:id=>`We have received your payment · ${id}`,introPaid:'We have received your payment. We will confirm your booking by email shortly. Here are the details:',
     subjTr:id=>`Your booking is awaiting payment · ${id}`,introTr:(h,d)=>`We have received your booking request and it is awaiting payment. You have ${h} hours to make the bank transfer${d?`, until ${d}`:''}. If we do not receive the payment, the booking is cancelled automatically. Once it arrives, we will confirm your booking by email. Here are the details:`,
@@ -1360,30 +1363,283 @@ const MAIL_TXT = {
     subjAsk:id=>`Price request · ${id}`,introAsk:'We have received your request. We will email you the price; there is nothing to pay yet. Here are the details:',
     subjPend:id=>`Your booking is awaiting payment · ${id}`,introPend:'We have received your booking, but it has not been paid yet. If the payment is not completed within 60 minutes, it will be cancelled automatically. Here are the details:',
     paid:'Paid',paidNow:'Paid now',cust:'address typed by you',tot:'Trip total',car:'Left to pay in the car',toPay:'Amount to pay',toTransfer:'To pay by bank transfer',iban:'To be confirmed',
-    code:'Booking number',pick:'Pick-up',at:'at',from:'From',to:'To',ret:'Return',pax:'Passengers',bags:'Bags',extras:'Extras',none:'none',flight:'Flight',incl:'tolls, VAT and tips included',meet:'We will wait for you in arrivals with a sign with your name.',askFlight:'Reply to this email with your flight number and we will track it in case it is delayed.',change:'You can change or cancel free of charge up to 3 hours before: reply to this email or call us on +34 937 67 85 71.',bye:'Thank you for travelling with us.'},
+    code:'Booking number',pick:'Pick-up',at:'at',from:'From',to:'To',ret:'Return',pax:'Passengers',bags:'Bags',extras:'Extras',none:'none',flight:'Flight',meet:'We will wait for you in arrivals with a sign with your name.',askFlight:'Reply to this email with your flight number and we will track it in case it is delayed.',change:'You can change or cancel free of charge up to 3 hours before: reply to this email or call us on +34 937 67 85 71.',bye:'Thank you for travelling with us.'},
 };
-function clientEmail(b,bookings){
-  const lg=MAIL_LANG(b.lang), T=MAIL_TXT[lg]; const eur=n=>eurL(n,lg), money=n=>moneyL(n,lg);
-  const d=iso=>new Date(iso+'T12:00').toLocaleDateString(LOCALES[lg],{weekday:'long',day:'numeric',month:'long'});
-  const [o,dst]=b.dir==='out'?[b.ss,b.dest]:[b.dest,b.ss]; const ret=b.roundTrip&&b.linked?(bookings||[]).find(x=>x.id===b.linked):null;
-  const cu=b.cust||{}, oC=b.dir==='out'?cu.ss:cu.dest, dC=b.dir==='out'?cu.dest:cu.ss;
-  const lug=b.luggage||{s:0,m:0,l:0}; const nb=(lug.h||0)+lug.s+lug.m+lug.l;
-  const ex=exList(b,lg).map(x=>x.txt);
-  const kind = b.ask?'Ask' : b.confirmed?'Conf' : b.paid?'Paid' : b.payMethod==='Transferencia'?'Tr' : b.quote?'Saved' : 'Pend';
-  const intro = kind==='Tr' ? T.introTr(b.payDeadline?Math.round((b.payDeadline-new Date(b.createdAt))/36e5)||48:48, b.payDeadline?new Date(b.payDeadline).toLocaleString(LOCALES[lg],{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'') : T['intro'+kind];
-  const amount = money(b.pay?b.pay.online:(b.grand||(b.total+(ret?ret.total:0))));
-  const dep = b.pay&&b.pay.car>0;
-  const tripTotal = dep?money(cents(b.pay.online+b.pay.car)):'';
-  const isAir=x=>/aeropuerto|aeroport|airport/i.test(placeName(x,'es')||''); const outAir=isAir(o), retAir=!!b.roundTrip&&isAir(dst);
-  const label = kind==='Tr' ? T.toTransfer : (kind==='Paid'||kind==='Conf') ? (dep?T.paidNow:T.paid) : T.toPay;
-  return {to:b.email,lang:T.lang,subject:T['subj'+kind](b.id),body:[
-    `${T.hi} ${b.name.split(' ')[0]},`,'',intro,'',
-    `${T.code}: ${b.id}`,`${T.pick}: ${d(b.date)} ${T.at} ${b.time}`,`${T.from}: ${placeName(o,lg)}${oC?` (${T.cust})`:''}`,`${T.to}: ${placeName(dst,lg)}${dC?` (${T.cust})`:''}`,
-    ...(b.roundTrip?[`${T.ret}: ${d(b.retDate)} ${T.at} ${b.retTime}${b.retSs&&b.retSs!==b.ss?` · ${placeName(b.retSs,lg)}${cu.ret?` (${T.cust})`:''}`:''}${b.retFlight?` · ${T.flight} ${b.retFlight}`:''}`]:[]),
-    `${T.pax}: ${b.pax} · ${T.bags}: ${nb}`,`${T.extras}: ${ex.length?ex.join(', '):T.none}`,...(b.flight?[`${T.flight}: ${b.flight}`]:[]),
-    ...(b.ask?['']:[...(dep?[`${T.tot}: ${tripTotal}`]:[]),`${label}: ${amount} (${T.incl})`,...(dep?[`${T.car}: ${money(b.pay.car)}`]:[]),...(kind==='Tr'?[`IBAN: ${T.iban}`]:[]),'']),
-    ...(!b.ask&&(outAir||retAir)?[T.meet,...(((outAir&&!b.flight)||(retAir&&!b.retFlight))?[T.askFlight]:[]),'']:[]),...(b.ask?[]:[T.change,'']),T.bye,'Taxi Santa Susanna'].join('\n')};
+const MS = DEFAULT_SETTINGS;
+const MFF = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
+const mesc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const capF = s => s.charAt(0).toUpperCase()+s.slice(1);
+const MLOC = {es:'es-ES',ca:'ca-ES',en:'en-GB'};
+const m2 = (n,lg) => new Intl.NumberFormat(MLOC[lg],{style:'currency',currency:'EUR'}).format(n||0);
+const mneg = (n,lg) => '\u2212'+m2(n,lg);
+const mshort = (n,lg) => moneyL(n,lg==='ca'?'es':lg);
+const mdate = (iso,lg) => { const d=new Date(iso+'T12:00'); const wd=d.toLocaleDateString(MLOC[lg],{weekday:'long'}), dm=d.toLocaleDateString(MLOC[lg],{day:'numeric',month:'long'}); return {wd,dm,full:capF(wd)+', '+dm,low:wd+' '+dm}; };
+const grandOf = b => b.pay?b.pay.total:(b.grandTotal!=null?b.grandTotal:(b.total||0));
+const carsOf = b => (b.pay&&b.pay.cars)||b.nCars||(b.cars&&b.cars.length)||1;
+function scenPay(b,mode){
+  const total=grandOf(b), cars=carsOf(b), rt=!!b.roundTrip;
+  if(mode==='own'&&b.pay) return b.pay;
+  if(mode==='deposit') return payOf(total,rt,'deposit','Tarjeta',MS,cars);
+  if(mode==='transfer') return payOf(total,rt,'full','Transferencia',MS,cars);
+  if(mode==='paypal') return payOf(total,rt,'full','PayPal',MS,cars);
+  return payOf(total,rt,'full','Tarjeta',MS,cars);
 }
+
+const MP = {}, MP_SIZE = {crest:[27,36]};
+MP.crest = LOGO_CREST;
+const mpSvg = h => { const m=/<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>/.exec(h||''); return m?{vb:m[1],inner:m[2]}:null; };
+const mpRaster = (key,vb,inner,w,h) => new Promise(res=>{
+  MP_SIZE[key]=[w,h];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w*2}" height="${h*2}">${inner.replace(/currentColor/g,'#00693A')}</svg>`;
+  const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'); c.width=w*2; c.height=h*2; c.getContext('2d').drawImage(img,0,0,w*2,h*2); MP[key]=c.toDataURL('image/png'); res(); };
+  img.onerror=()=>res(); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); });
+const MP_READY = (()=>{ const jobs=[];
+  Object.keys(TRIP_I).forEach(k=>{ const w=TRIP_I[k][0]; jobs.push(mpRaster('i'+k,`0 0 ${w} 512`,TRIP_I[k][1],Math.round(w*24/512),24)); });
+  [['pin',TRIP_PIN],['ring',TRIP_RING]].forEach(([k,h])=>{ const s=mpSvg(h); if(s) jobs.push(mpRaster(k,s.vb,s.inner,15,20)); });
+  const sym=id=>{ const m=new RegExp('<symbol id="'+id+'" viewBox="([^"]+)">([\\s\\S]*?)</symbol>').exec(TRIP_DEFS); return m?{vb:m[1],inner:m[2]}:null; };
+  const qc=sym('tss-qc'), qv=sym('tss-qv');
+  if(qc) jobs.push(mpRaster('ctaxi',qc.vb,qc.inner,36,29));
+  if(qv){ jobs.push(mpRaster('cvan',qv.vb,qv.inner,36,25)); jobs.push(mpRaster('cvang',qv.vb,qv.inner,41,29)); }
+  jobs.push(mpRaster('arrow','0 0 6 8','<path d="M0 0L6 4L0 8z" fill="#E0B400"/>',6,8));
+  return Promise.all(jobs).then(()=>true); })();
+const mimg = (k,alt) => { const s=MP_SIZE[k]||[1,1]; return `<img src="${MP[k]||''}" width="${s[0]}" height="${s[1]}" alt="${mesc(alt||'')}" style="display:block;border:0;width:${s[0]}px;height:${s[1]}px">`; };
+
+const exName = {
+  es:{portabebes:'Portabebés (hasta 13 kg)',sillita:'Sillita (9-25 kg)',elevador:'Elevador (más de 25 kg)',carrito:'Carrito de niño',ruedas:'Silla de ruedas',mascota:'Mascota',parada:'Parada adicional',otro:'Otro bulto grande'},
+  ca:{portabebes:'Capelleta (fins a 13 kg)',sillita:'Cadireta (9-25 kg)',elevador:'Elevador (més de 25 kg)',carrito:'Cotxet de nen',ruedas:'Cadira de rodes',mascota:'Mascota',parada:'Parada addicional',otro:'Un altre embalum gran'},
+  en:{portabebes:'Baby carrier (up to 13 kg)',sillita:'Child seat (9-25 kg)',elevador:'Booster seat (over 25 kg)',carrito:'Pushchair',ruedas:'Wheelchair',mascota:'Pet',parada:'Additional stop',otro:'Another large item'},
+};
+const MT = {
+es:{ code:'Reserva', alt:{a:'Aeropuerto',t:'Estación de tren',b:'Estación de autobuses',s:'Puerto',p:'Población',l:'Recogida',pin:'Destino'},
+  st:{paid:'Confirmada y pagada',dep:x=>`Confirmada, ${x} por pagar en el coche`,recv:'Pago recibido, pendiente de confirmar',recvDep:'Depósito recibido, pendiente de confirmar',tr:'Pendiente de transferencia',q:'Presupuesto',x:'No podemos hacer el viaje',z:'Cancelada',ask:'Solicitud recibida'},
+  ti:{c:n=>`Todo listo, ${n}`,p:n=>`Hemos recibido tu pago, ${n}`,pd:n=>`Hemos recibido tu depósito, ${n}`,t:n=>`Solo falta tu transferencia, ${n}`,q:n=>`Este es el precio de tu viaje, ${n}`,r:n=>`Nos vemos mañana, ${n}`,x:n=>`Lo sentimos, ${n}: no podemos hacer este viaje`,z:n=>`Tu reserva está cancelada, ${n}`,ask:n=>`Hemos recibido tu solicitud, ${n}`},
+  su:{c:'Guarda este correo: aquí tienes todo lo que necesitas para tu viaje.',cd:x=>`Tu reserva está confirmada. Te quedan ${x} por pagar en el coche.`,p:h=>`Estamos revisando tu reserva. Te respondemos en menos de ${h}\u00A0horas.`,pd:x=>`Estamos revisando tu reserva. Te quedan ${x} por pagar en el coche.`,t:h=>`Hemos guardado tu reserva. Tienes ${h}\u00A0horas para hacer el pago.`,q:'Está todo preparado: si te va bien, solo falta pagar.',r:'Te recordamos tu viaje. Está todo preparado.',x:'No tenemos ningún coche disponible a esa hora. Te devolvemos todo el dinero.',x0:'No tenemos ningún coche disponible a esa hora. No se te ha cobrado nada.',z:'La hemos cancelado, como nos has pedido. No tiene ningún coste.',ask:'Hemos recibido tu solicitud. Te enviaremos el precio por email; todavía no tienes que pagar nada.'},
+  pv:{meet:'Te esperamos en llegadas con un cartel con tu nombre.',at:x=>`Te recogemos en ${x}.`,v:'Solo nos falta tu número de vuelo.',d:x=>`Te quedan ${x} por pagar en el coche.`,p:h=>`Estamos revisando tu reserva. Te respondemos en menos de ${h}\u00A0horas.`,t:h=>`Tienes ${h}\u00A0horas para hacerla. Aquí están los datos.`,q:'Resérvalo desde este correo, sin volver a rellenar nada.',x:'Te devolvemos todo el dinero. No tienes que hacer nada.',x0:'No se te ha cobrado nada.',z:'Te devolvemos todo el dinero.',z0:'No tiene ningún coste.',ask:'Todavía no tienes que pagar nada.'},
+  sj:{c:(d,h,id)=>`Reserva confirmada: ${d}, ${h} · ${id}`,p:id=>`Hemos recibido tu pago · ${id}`,pd:id=>`Hemos recibido tu depósito · ${id}`,t:(x,id)=>`Falta tu transferencia de ${x} · ${id}`,q:(d,x,id)=>`Tu viaje del ${d}: ${x} · ${id}`,r:(h,id)=>`Mañana te recogemos a las ${h} · ${id}`,x:(d,id)=>`No podemos hacer tu viaje del ${d} · ${id}`,z:id=>`Tu reserva está cancelada · ${id}`,ask:id=>`Solicitud de precio · ${id}`},
+  hero:{tom:'Recogida mañana',na:'Viaje no disponible',ca:'Viaje cancelado',go:'Ida',back:'Vuelta',pick:'Recogida',dest:'Destino',own:'dirección escrita por ti'},
+  btn:{pdf:'Descargar la reserva en PDF',ics:'Añadir al calendario',book:x=>`Reservar por ${x}`,valid:d=>`Precio válido hasta el ${d}`},
+  sec:{where:'Dónde nos encontramos',air:'En la salida de llegadas de la terminal de tu vuelo, con un cartel con tu nombre.',follow:' Seguimos tu vuelo por si llega con retraso.',noSee:'¿No nos ves? Llámanos',callAny:'Si necesitas algo, llámanos',go:'Ida: ',back:'Vuelta: ',
+    fm:'Nos falta tu número de vuelo',fmt:'Responde a este correo con el número, por ejemplo VY1234. Así sabremos si llegas con retraso.',
+    now:'Ahora no tienes que hacer nada',nowt:'Te enviaremos otro correo con la confirmación. Si hubiera algún problema, te devolveríamos el dinero.',
+    trd:'Datos para la transferencia',amt:'Importe',holder:'Titular',iban:'IBAN',ref:'Concepto',trt:'Cuando llegue el pago, te lo confirmamos. Si no llega a tiempo, la reserva se cancela sola.',
+    carq:'¿Prefieres pagar en el coche?',cart:(a,b)=>`También puedes pagar ${a} ahora y ${b} al conductor. En ese caso no se aplica el descuento.`,
+    rf:'Tu devolución está en marcha',rft:'La recibirás en la misma tarjeta o cuenta con la que pagaste. Puede tardar unos días, según tu banco.',
+    ot:'¿Te va bien otra hora?',ott:'Llámanos y lo miramos contigo.',err:'¿Ha sido un error?',errt:'Llámanos y la recuperamos si todavía queda sitio.',tel:'Teléfono:',
+    chg:'Cambios y cancelaciones',chgt:t=>`Gratis hasta 3 horas antes. Responde a este correo o llámanos al ${t}.`},
+  rows:{trip:'Tu viaje',pax:'Pasajeros',bags:'Maletas',hand:'Equipaje de mano',veh:'Vehículo',flight:'Vuelo',rflight:'Vuelo de vuelta',notes:'Comentarios',help:'Ayuda para subir y bajar',yes:'Sí',free:'Gratis',check:'A revisar',stop:'Parada adicional',pet:['en transportín','sin transportín'],wheel:['plegable','no plegable'],
+    yp:'Tu pago',yprice:'Tu precio',yref:'Tu devolución',tripr:'Viaje',rt:'Ida y vuelta',disc:p=>`Descuento por pagar online (${p}\u00A0%)`,depn:'Pagado ahora (depósito)',paidp:'Pagaste',tpaid:'Total pagado',incar:'A pagar en el coche',totr:'A transferir',allon:'Pagando todo online',refb:'Te devolvemos',vat:'IVA incluido',reff:'El importe completo',refd:'El depósito pagado'},
+  ft:{chg:'Cambiar o cancelar la reserva',chgs:id=>`Cambiar o cancelar ${id}`,help:'Dudas sobre reservas y pagos',why:id=>`Recibes este correo por tu reserva ${id}. No es publicidad.`,priv:'Privacidad',legal:'Aviso legal'},
+  tab:{p:'Pago recibido',t:'Pendiente de transferencia',q:'Presupuesto',c:'Reserva confirmada',v:'Confirmada sin vuelo',d:'Confirmada con depósito',r:'Recordatorio el día antes',x:'No podemos hacer el viaje',z:'Cancelada por el cliente',ask:'Solicitud de precio'},
+  when:{p:'Se envía al pagar online.',t:'Se envía al elegir transferencia.',q:'Se envía al pedir el presupuesto por correo.',c:'Se envía cuando la central confirma la reserva.',v:'Confirmada sin número de vuelo.',d:'Confirmada con depósito.',r:'Se envía el día antes.',rno:'No se enviaría: se reservó con menos de 24 horas o está cancelada.',x:'Se envía si la central rechaza la reserva.',z:'Se envía si la cancela el cliente.',ask:'Se envía al pedir un viaje sin tarifa.'}},
+ca:{ code:'Reserva', alt:{a:'Aeroport',t:'Estació de tren',b:'Estació d\'autobusos',s:'Port',p:'Poble',l:'Recollida',pin:'Destinació'},
+  st:{paid:'Confirmada i pagada',dep:x=>`Confirmada, ${x} per pagar al cotxe`,recv:'Pagament rebut, pendent de confirmar',recvDep:'Dipòsit rebut, pendent de confirmar',tr:'Pendent de transferència',q:'Pressupost',x:'No podem fer el viatge',z:'Cancel·lada',ask:'Sol·licitud rebuda'},
+  ti:{c:n=>`Tot a punt, ${n}`,p:n=>`Hem rebut el teu pagament, ${n}`,pd:n=>`Hem rebut el teu dipòsit, ${n}`,t:n=>`Només falta la teva transferència, ${n}`,q:n=>`Aquest és el preu del teu viatge, ${n}`,r:n=>`Ens veiem demà, ${n}`,x:n=>`Ho sentim, ${n}: no podem fer aquest viatge`,z:n=>`La teva reserva està cancel·lada, ${n}`,ask:n=>`Hem rebut la teva sol·licitud, ${n}`},
+  su:{c:'Guarda aquest correu: aquí tens tot el que necessites per al teu viatge.',cd:x=>`La teva reserva està confirmada. Et queden ${x} per pagar al cotxe.`,p:h=>`Estem revisant la teva reserva. Et responem en menys de ${h}\u00A0hores.`,pd:x=>`Estem revisant la teva reserva. Et queden ${x} per pagar al cotxe.`,t:h=>`Hem desat la teva reserva. Tens ${h}\u00A0hores per fer el pagament.`,q:'Tot està preparat: si et va bé, només falta pagar.',r:'Et recordem el teu viatge. Tot està preparat.',x:'No tenim cap cotxe disponible a aquesta hora. Et tornem tots els diners.',x0:'No tenim cap cotxe disponible a aquesta hora. No se t\'ha cobrat res.',z:'L\'hem cancel·lada, tal com ens has demanat. No té cap cost.',ask:'Hem rebut la teva sol·licitud. T\'enviarem el preu per email; encara no has de pagar res.'},
+  pv:{meet:'T\'esperem a arribades amb un cartell amb el teu nom.',at:x=>`Et recollim a ${x}.`,v:'Només ens falta el teu número de vol.',d:x=>`Et queden ${x} per pagar al cotxe.`,p:h=>`Estem revisant la teva reserva. Et responem en menys de ${h}\u00A0hores.`,t:h=>`Tens ${h}\u00A0hores per fer-la. Aquí tens les dades.`,q:'Reserva\'l des d\'aquest correu, sense tornar a omplir res.',x:'Et tornem tots els diners. No has de fer res.',x0:'No se t\'ha cobrat res.',z:'Et tornem tots els diners.',z0:'No té cap cost.',ask:'Encara no has de pagar res.'},
+  sj:{c:(d,h,id)=>`Reserva confirmada: ${d}, ${h} · ${id}`,p:id=>`Hem rebut el teu pagament · ${id}`,pd:id=>`Hem rebut el teu dipòsit · ${id}`,t:(x,id)=>`Falta la teva transferència de ${x} · ${id}`,q:(d,x,id)=>`El teu viatge del ${d}: ${x} · ${id}`,r:(h,id)=>`Demà et recollim a les ${h} · ${id}`,x:(d,id)=>`No podem fer el teu viatge del ${d} · ${id}`,z:id=>`La teva reserva està cancel·lada · ${id}`,ask:id=>`Sol·licitud de preu · ${id}`},
+  hero:{tom:'Recollida demà',na:'Viatge no disponible',ca:'Viatge cancel·lat',go:'Anada',back:'Tornada',pick:'Recollida',dest:'Destinació',own:'adreça escrita per tu'},
+  btn:{pdf:'Descarrega la reserva en PDF',ics:'Afegeix al calendari',book:x=>`Reserva per ${x}`,valid:d=>`Preu vàlid fins al ${d}`},
+  sec:{where:'On ens trobem',air:'A la sortida d\'arribades de la terminal del teu vol, amb un cartell amb el teu nom.',follow:' Seguim el teu vol per si arriba amb retard.',noSee:'No ens veus? Truca\'ns',callAny:'Si necessites res, truca\'ns',go:'Anada: ',back:'Tornada: ',
+    fm:'Ens falta el teu número de vol',fmt:'Respon aquest correu amb el número, per exemple VY1234. Així sabrem si arribes amb retard.',
+    now:'Ara no has de fer res',nowt:'T\'enviarem un altre correu amb la confirmació. Si hi hagués algun problema, et tornaríem els diners.',
+    trd:'Dades per a la transferència',amt:'Import',holder:'Titular',iban:'IBAN',ref:'Concepte',trt:'Quan arribi el pagament, te\'l confirmem. Si no arriba a temps, la reserva es cancel·la sola.',
+    carq:'Prefereixes pagar al cotxe?',cart:(a,b)=>`També pots pagar ${a} ara i ${b} al conductor. En aquest cas no s'aplica el descompte.`,
+    rf:'La teva devolució està en marxa',rft:'La rebràs a la mateixa targeta o compte amb què vas pagar. Pot trigar uns dies, segons el teu banc.',
+    ot:'Et va bé una altra hora?',ott:'Truca\'ns i ho mirem amb tu.',err:'Ha estat un error?',errt:'Truca\'ns i la recuperem si encara hi ha lloc.',tel:'Telèfon:',
+    chg:'Canvis i cancel·lacions',chgt:t=>`Gratis fins a 3 hores abans. Respon aquest correu o truca\'ns al ${t}.`},
+  rows:{trip:'El teu viatge',pax:'Passatgers',bags:'Maletes',hand:'Equipatge de mà',veh:'Vehicle',flight:'Vol',rflight:'Vol de tornada',notes:'Comentaris',help:'Ajuda per pujar i baixar',yes:'Sí',free:'Gratis',check:'A revisar',stop:'Parada addicional',pet:['en transportí','sense transportí'],wheel:['plegable','no plegable'],
+    yp:'El teu pagament',yprice:'El teu preu',yref:'La teva devolució',tripr:'Viatge',rt:'Anada i tornada',disc:p=>`Descompte per pagar en línia (${p}\u00A0%)`,depn:'Pagat ara (dipòsit)',paidp:'Vas pagar',tpaid:'Total pagat',incar:'A pagar al cotxe',totr:'A transferir',allon:'Pagant-ho tot en línia',refb:'Et tornem',vat:'IVA inclòs',reff:'L\'import complet',refd:'El dipòsit pagat'},
+  ft:{chg:'Canviar o cancel·lar la reserva',chgs:id=>`Canviar o cancel·lar ${id}`,help:'Dubtes sobre reserves i pagaments',why:id=>`Reps aquest correu per la teva reserva ${id}. No és publicitat.`,priv:'Privadesa',legal:'Avís legal'},
+  tab:{p:'Pagament rebut',t:'Pendent de transferència',q:'Pressupost',c:'Reserva confirmada',v:'Confirmada sense vol',d:'Confirmada amb dipòsit',r:'Recordatori el dia abans',x:'No podem fer el viatge',z:'Cancel·lada pel client',ask:'Sol·licitud de preu'},
+  when:{p:'S\'envia en pagar en línia.',t:'S\'envia en triar transferència.',q:'S\'envia en demanar el pressupost per correu.',c:'S\'envia quan la central confirma la reserva.',v:'Confirmada sense número de vol.',d:'Confirmada amb dipòsit.',r:'S\'envia el dia abans.',rno:'No s\'enviaria: es va reservar amb menys de 24 hores o està cancel·lada.',x:'S\'envia si la central rebutja la reserva.',z:'S\'envia si la cancel·la el client.',ask:'S\'envia en demanar un viatge sense tarifa.'}},
+en:{ code:'Booking', alt:{a:'Airport',t:'Train station',b:'Bus station',s:'Port',p:'Town',l:'Pick-up',pin:'Destination'},
+  st:{paid:'Confirmed and paid',dep:x=>`Confirmed, ${x} to pay in the car`,recv:'Payment received, awaiting confirmation',recvDep:'Deposit received, awaiting confirmation',tr:'Awaiting bank transfer',q:'Quote',x:'We can\'t make this trip',z:'Cancelled',ask:'Request received'},
+  ti:{c:n=>`All set, ${n}`,p:n=>`We've received your payment, ${n}`,pd:n=>`We've received your deposit, ${n}`,t:n=>`Just your bank transfer to go, ${n}`,q:n=>`Here's the price of your trip, ${n}`,r:n=>`See you tomorrow, ${n}`,x:n=>`Sorry, ${n}: we can't make this trip`,z:n=>`Your booking is cancelled, ${n}`,ask:n=>`We've received your request, ${n}`},
+  su:{c:'Keep this email: everything you need for your trip is here.',cd:x=>`Your booking is confirmed. You have ${x} left to pay in the car.`,p:h=>`We're reviewing your booking. We'll reply within ${h}\u00A0hours.`,pd:x=>`We're reviewing your booking. You have ${x} left to pay in the car.`,t:h=>`We've saved your booking. You have ${h}\u00A0hours to make the payment.`,q:'Everything is ready: if it suits you, all that\'s left is to pay.',r:'A reminder of your trip. Everything is ready.',x:'We have no car available at that time. We\'ll refund you in full.',x0:'We have no car available at that time. You haven\'t been charged anything.',z:'We\'ve cancelled it, as you asked. There is no charge.',ask:'We have received your request. We will email you the price; there is nothing to pay yet.'},
+  pv:{meet:'We\'ll be waiting in arrivals with a sign with your name.',at:x=>`We'll pick you up at ${x}.`,v:'We just need your flight number.',d:x=>`You have ${x} left to pay in the car.`,p:h=>`We're reviewing your booking. We'll reply within ${h}\u00A0hours.`,t:h=>`You have ${h}\u00A0hours to make it. Here are the details.`,q:'Book it from this email, without filling in anything again.',x:'We\'ll refund you in full. You don\'t need to do anything.',x0:'You haven\'t been charged anything.',z:'We\'ll refund you in full.',z0:'There is no charge.',ask:'There is nothing to pay yet.'},
+  sj:{c:(d,h,id)=>`Booking confirmed: ${d}, ${h} · ${id}`,p:id=>`We've received your payment · ${id}`,pd:id=>`We've received your deposit · ${id}`,t:(x,id)=>`Your bank transfer of ${x} is pending · ${id}`,q:(d,x,id)=>`Your trip on ${d}: ${x} · ${id}`,r:(h,id)=>`We pick you up tomorrow at ${h} · ${id}`,x:(d,id)=>`We can't make your trip on ${d} · ${id}`,z:id=>`Your booking is cancelled · ${id}`,ask:id=>`Price request · ${id}`},
+  hero:{tom:'Pick-up tomorrow',na:'Trip not available',ca:'Trip cancelled',go:'Outbound',back:'Return',pick:'Pick-up',dest:'Destination',own:'address typed by you'},
+  btn:{pdf:'Download your booking as PDF',ics:'Add to calendar',book:x=>`Book for ${x}`,valid:d=>`Price valid until ${d}`},
+  sec:{where:'Where to find us',air:'At the arrivals exit of your flight\'s terminal, with a sign with your name.',follow:' We track your flight in case it\'s delayed.',noSee:'Can\'t find us? Call us',callAny:'Need anything? Call us',go:'Outbound: ',back:'Return: ',
+    fm:'We need your flight number',fmt:'Reply to this email with the number, for example VY1234. That way we\'ll know if you\'re delayed.',
+    now:'There\'s nothing for you to do now',nowt:'We\'ll send you another email with the confirmation. If there were any problem, we\'d refund you.',
+    trd:'Bank transfer details',amt:'Amount',holder:'Account holder',iban:'IBAN',ref:'Reference',trt:'When the payment arrives, we\'ll confirm it. If it doesn\'t arrive in time, the booking is cancelled automatically.',
+    carq:'Prefer to pay in the car?',cart:(a,b)=>`You can also pay ${a} now and ${b} to the driver. In that case the discount doesn't apply.`,
+    rf:'Your refund is on its way',rft:'You\'ll get it back on the same card or account you paid with. It may take a few days, depending on your bank.',
+    ot:'Would another time suit you?',ott:'Call us and we\'ll look at it with you.',err:'Was it a mistake?',errt:'Call us and we\'ll get it back if there\'s still room.',tel:'Phone:',
+    chg:'Changes and cancellations',chgt:t=>`Free up to 3 hours before. Reply to this email or call us on ${t}.`},
+  rows:{trip:'Your trip',pax:'Passengers',bags:'Suitcases',hand:'Hand luggage',veh:'Vehicle',flight:'Flight',rflight:'Return flight',notes:'Comments',help:'Help getting in and out',yes:'Yes',free:'Free',check:'To be checked',stop:'Additional stop',pet:['in a carrier','without a carrier'],wheel:['folding','not folding'],
+    yp:'Your payment',yprice:'Your price',yref:'Your refund',tripr:'Trip',rt:'Return trip',disc:p=>`Online payment discount (${p}%)`,depn:'Paid now (deposit)',paidp:'You paid',tpaid:'Total paid',incar:'To pay in the car',totr:'To transfer',allon:'Paying everything online',refb:'We refund you',vat:'VAT included',reff:'The full amount',refd:'The deposit paid'},
+  ft:{chg:'Change or cancel the booking',chgs:id=>`Change or cancel ${id}`,help:'Questions about bookings and payments',why:id=>`You're receiving this email because of your booking ${id}. It's not advertising.`,priv:'Privacy',legal:'Legal notice'},
+  tab:{p:'Payment received',t:'Awaiting bank transfer',q:'Quote',c:'Booking confirmed',v:'Confirmed without flight',d:'Confirmed with deposit',r:'Reminder the day before',x:'We can\'t make the trip',z:'Cancelled by the customer',ask:'Price request'},
+  when:{p:'Sent when paying online.',t:'Sent when choosing bank transfer.',q:'Sent when asking for the quote by email.',c:'Sent when the central confirms the booking.',v:'Confirmed without a flight number.',d:'Confirmed with a deposit.',r:'Sent the day before.',rno:'It would not be sent: booked less than 24 hours ahead or cancelled.',x:'Sent if the central rejects the booking.',z:'Sent if the customer cancels.',ask:'Sent when asking for a trip with no fare.'}},
+};
+
+const mVeh = s => /^Van grande/i.test(s)?'vang':/^Van/i.test(s)?'van':'taxi';
+const mkAir = (leg,b) => leg.kind==='l' ? /aeropuerto|aeroport|airport/i.test(leg.a||'') : (leg.inn && /^Aeropuerto/.test(b.dest||''));
+function mailLegs(b,lg){
+  const T=MT[lg], SSN='Santa Susanna', cu=b.cust||{};
+  const ssSide=(label,own)=>({n:SSN,s:label&&label!==SSN?placeName(label,lg):'',own:!!own});
+  const mk=(date,time,inn,kind,A,B,flight,lab)=>({lab,date,time,kind,inn,a:A.n,sa:A.s,aOwn:A.own,b:B.n,sb:B.s,bOwn:B.own,flight:flight||''});
+  const legs=[];
+  if(b.ask){
+    const A={n:b.ss,s:'',own:cu.ss},B={n:b.dest,s:'',own:cu.dest};
+    legs.push(mk(b.date,b.time,true,'l',A,B,b.flight,T.hero.go));
+    if(b.roundTrip) legs.push(mk(b.retDate,b.retTime,true,'l',{n:b.dest,s:'',own:false},{n:b.retSs||b.ss,s:'',own:cu.ret},b.retFlight,T.hero.back));
+  } else {
+    const K=trKind(b.dest), pl={n:placeName(NICE[b.dest]||b.dest,lg),s:'',own:false}, inn=b.dir==='in';
+    const s1=ssSide(b.ss,cu.ss);
+    legs.push(mk(b.date,b.time,inn,K,inn?pl:s1,inn?s1:pl,b.flight,T.hero.go));
+    if(b.roundTrip){ const s2=ssSide(b.retSs,cu.ret); legs.push(mk(b.retDate,b.retTime,!inn,K,!inn?pl:s2,!inn?s2:pl,b.retFlight,T.hero.back)); }
+  }
+  legs.forEach(l=>{ l.air=mkAir(l,b); });
+  return legs;
+}
+function extraRows(b,lg){
+  const T=MT[lg].rows, ex=b.extras||{}, rows=[];
+  DEFAULT_EXTRAS.forEach(e=>{ const n=ex[e.id]||0; if(!n) return;
+    let l=(n>1?n+' × ':'')+exName[lg][e.id];
+    if(e.id==='mascota'&&b.petCarrier!=null) l+=` (${T.pet[b.petCarrier?0:1]})`;
+    if(e.id==='ruedas'&&b.wheelFoldable!=null) l+=` (${T.wheel[b.wheelFoldable?0:1]})`;
+    if(e.id==='parada'&&b.stopWhere) l+=`: ${b.stopWhere}`;
+    rows.push([l, e.price>0?m2(e.price*n,lg):T.free]); });
+  if(ex.otro) rows.push([`${ex.otro>1?ex.otro+' × ':''}${exName[lg].otro}${b.otro?`: ${b.otro}`:''}`, T.check, true]);
+  if(b.help) rows.push([T.help,T.yes]);
+  return rows;
+}
+function tripRows(b,lg,legs){
+  const T=MT[lg].rows, lug=b.luggage||{s:0,m:0,l:0}, nb=(lug.s||0)+(lug.m||0)+(lug.l||0), rows=[];
+  rows.push([T.pax,String(b.pax)]);
+  if(nb) rows.push([T.bags,String(nb)]);
+  if(lug.h) rows.push([T.hand,String(lug.h)]);
+  if(b.cars&&b.cars.length) rows.push([T.veh,b.cars.map(x=>tt(x.replace(/\s*\d+-\d+$/,''),lg)).join(' + ')]);
+  rows.push(...extraRows(b,lg));
+  legs.forEach((l,i)=>{ if(l.flight) rows.push([i&&legs.some((x,j)=>!j&&x.flight)?T.rflight:(i?T.rflight:T.flight),l.flight]); });
+  const cm=b.comments!=null?b.comments:(b.notes||''); if(cm) rows.push([T.notes,cm,true]);
+  return rows;
+}
+
+const hNoSplit = n => { const m=/^(.*\S)\s+(\([^)]*\))$/.exec(n||''); return m?`${mesc(m[1])} <span style="white-space:nowrap">${mesc(m[2])}</span>`:mesc(n); };
+const mSec = inner => `<tr><td class="px" style="padding:0 36px"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td style="border-top:1px solid #D9E0DC;padding:22px 0">${inner}</td></tr></table></td></tr>`;
+const mH = t => `<div style="${MFF}font-size:15px;line-height:22px;font-weight:600;color:#1B2B23;padding-bottom:4px">${t}</div>`;
+const mP = h => `<div style="${MFF}font-size:15px;line-height:23px;color:#1B2B23;">${h}</div>`;
+const mTbl = rows => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">${rows.map(([l,v,wrap])=>`<tr><td valign="top" style="${MFF}font-size:15px;line-height:22px;color:#5E6D65;padding:4px 12px 4px 0">${mesc(l)}</td><td align="right" valign="top" style="${wrap?'word-break:break-word;':'white-space:nowrap;'}${MFF}font-size:15px;line-height:22px;color:#1B2B23;padding:4px 0">${mesc(v)}</td></tr>`).join('')}</table>`;
+const mBox = (label,sub,val) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#F0F6F2" style="background:#F0F6F2;border-radius:8px;margin:8px 0 6px"><tr><td style="${MFF}font-size:15px;line-height:26px;font-weight:600;color:#1B2B23;padding:10px 14px">${mesc(label)}${sub?`<br><span style="font-size:13px;line-height:18px;font-weight:400;color:#5E6D65">${mesc(sub)}</span>`:''}</td><td align="right" style="white-space:nowrap;${MFF}font-size:21px;line-height:26px;font-weight:600;color:#00693A;padding:10px 14px">${mesc(val)}</td></tr></table>`;
+const mBtn = (txt,href,act,solid) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center" bgcolor="${solid?'#00693A':'#ffffff'}" style="background:${solid?'#00693A':'#ffffff'};border:1px solid #00693A;border-radius:8px;mso-padding-alt:12px 10px"><a href="${mesc(href)}" ${act?`data-act="${act}" `:''}target="_blank" style="display:block;padding:12px 10px;${MFF}font-size:15px;line-height:22px;font-weight:600;color:${solid?'#ffffff':'#00693A'};text-decoration:none">${mesc(txt)}</a></td></tr></table>`;
+const mTel = (extra) => `<a href="tel:+34937678571" style="color:#00693A;font-weight:600;text-decoration:underline;white-space:nowrap">937\u00A067\u00A085\u00A071</a>`;
+function heroCard(leg,T,lg,o){
+  const dt=mdate(leg.date,lg); const dateLine=o.k==='r'&&o.first?`${T.hero.tom}, ${dt.low}`:o.k==='x'?`${T.hero.na}: ${dt.low}`:o.k==='z'?`${T.hero.ca}: ${dt.low}`:dt.full;
+  const timeStyle=(o.k==='x'||o.k==='z')?'color:#5E6D65;text-decoration:line-through':'color:#00693A';
+  const K=leg.kind, inn=leg.inn, left=K==='l'?'ring':inn?'i'+K+'1':'pin', right=(K==='l'||inn)?'pin':'i'+K+'2';
+  const wL=MP_SIZE[left]?MP_SIZE[left][0]:15, wR=MP_SIZE[right]?MP_SIZE[right][0]:15;
+  const alt=k=>k==='pin'?T.alt.pin:k==='ring'?T.alt.l:T.alt[k.charAt(1)];
+  const sub=(s,own)=>s||own?`<br><span style="font-weight:400;color:#5E6D65">${mesc(s)}${own?`${s?' · ':''}${mesc(T.hero.own)}`:''}</span>`:'';
+  const row=(lab,n,s,own,first)=>`<tr><td ${first?'width="74" ':''}valign="top" style="${first?'width:74px;':''}${MFF}font-size:14px;line-height:22px;color:#5E6D65;padding:3px 0">${lab}</td><td valign="top" style="${MFF}font-size:15px;line-height:22px;font-weight:600;color:#1B2B23;padding:3px 0">${hNoSplit(n)}${sub(s,own)}</td></tr>`;
+  const car='c'+(o.veh||'taxi');
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#F0F6F2" style="background:#F0F6F2;border:1px solid #D5E4DB;border-radius:10px"><tr><td style="padding:18px 20px 18px">${o.two?`<div style="${MFF}font-size:13px;line-height:18px;font-weight:600;color:#00693A;padding-bottom:4px">${mesc(leg.lab)}</div>`:''}<div style="${MFF}font-size:14px;line-height:20px;color:#5E6D65">${mesc(dateLine)}</div><div style="${MFF}font-size:32px;line-height:40px;font-weight:600;letter-spacing:-.5px;${timeStyle}">${mesc(leg.time)}</div>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:12px"><tr><td width="${wL}" valign="bottom" style="width:${wL}px">${mimg(left,alt(left))}</td><td valign="bottom" style="padding:0 0 0 10px"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="right" style="padding-right:12px">${mimg(car,'')}</td></tr><tr><td height="2" bgcolor="#E0B400" style="height:2px;line-height:2px;font-size:0;background:#E0B400">&nbsp;</td></tr></table></td><td width="6" valign="bottom" style="width:6px"><div style="margin-bottom:-3px">${mimg('arrow','')}</div></td><td width="${wR+6}" align="right" valign="bottom" style="padding-left:6px">${mimg(right,alt(right))}</td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:12px">${row(T.hero.pick,leg.a,leg.sa,leg.aOwn,true)}${row(T.hero.dest,leg.b,leg.sb,leg.bOwn,false)}</table></td></tr></table>`;
+}
+function buildMail(b,kind,lg,opts){
+  opts=opts||{}; const T=MT[lg], id=b.id, name=((b.name||'').trim().split(/\s+/)[0])||'';
+  let k=kind, mode='own', noFlight=false;
+  if(kind==='v'){k='c';mode='full';noFlight=true} else if(kind==='d'){k='c';mode='deposit'} else if(kind==='c'){mode=b.payMethod==='PayPal'?'paypal':'full'}
+  const legs=mailLegs(b,lg); if(noFlight) legs.forEach(l=>{l.flight=''});
+  const veh=mVeh((b.cars&&b.cars[0])||'Taxi');
+  const pay=k==='ask'||k==='x'||k==='z'?null:k==='t'?scenPay(b,'transfer'):k==='q'?scenPay(b,'full'):scenPay(b,mode);
+  const dep=!!pay&&pay.plan==='deposit';
+  const paidAmt=b.paid&&b.pay?b.pay.online:0, paidDep=!!b.pay&&b.pay.plan==='deposit';
+  const dt1=mdate(legs[0].date,lg), shortD=dt1.dm, rh=MS.mail.reviewHours, tr=MS.transferHours;
+  const needFlight=legs.some(l=>l.air&&!l.flight), anyAir=legs.some(l=>l.air);
+  const pick0=legs[0].sa||legs[0].a;
+  let status,sk='ok',title,sub,subject,preview;
+  if(k==='c'||k==='r'){ status=dep?T.st.dep(mshort(pay.car,lg)):T.st.paid; if(dep) sk='warn'; title=k==='r'?T.ti.r(name):T.ti.c(name); sub=k==='r'?T.su.r:dep?T.su.cd(mshort(pay.car,lg)):T.su.c;
+    subject=k==='r'?T.sj.r(legs[0].time,id):T.sj.c(shortD,legs[0].time,id);
+    preview=kind==='v'?T.pv.v:dep?T.pv.d(mshort(pay.car,lg)):(legs[0].air?T.pv.meet:T.pv.at(pick0)); }
+  else if(k==='p'){ status=dep?T.st.recvDep:T.st.recv; sk='warn'; title=dep?T.ti.pd(name):T.ti.p(name); sub=dep?T.su.pd(mshort(pay.car,lg)):T.su.p(rh); subject=dep?T.sj.pd(id):T.sj.p(id); preview=dep?T.pv.d(mshort(pay.car,lg)):T.pv.p(rh); }
+  else if(k==='t'){ status=T.st.tr; sk='warn'; title=T.ti.t(name); sub=T.su.t(tr); subject=T.sj.t(mshort(pay.online,lg),id); preview=T.pv.t(tr); }
+  else if(k==='q'){ status=T.st.q; title=T.ti.q(name); sub=T.su.q; subject=T.sj.q(shortD,mshort(pay.online,lg),id); preview=T.pv.q; }
+  else if(k==='x'){ status=T.st.x; sk='bad'; title=T.ti.x(name); sub=paidAmt?T.su.x:T.su.x0; subject=T.sj.x(shortD,id); preview=paidAmt?T.pv.x:T.pv.x0; }
+  else if(k==='z'){ status=T.st.z; sk='bad'; title=T.ti.z(name); sub=T.su.z; subject=T.sj.z(id); preview=paidAmt?T.pv.z:T.pv.z0; }
+  else { status=T.st.ask; sk='warn'; title=T.ti.ask(name); sub=T.su.ask; subject=T.sj.ask(id); preview=T.pv.ask; }
+  const scol={ok:['#00693A','#00693A'],warn:['#7A5B00','#E0B400'],bad:['#8F1D13','#B42318']}[sk];
+  const two=legs.length>1;
+  const cards=legs.map((l,i)=>(i?'<div style="height:12px;line-height:12px;font-size:0">&nbsp;</div>':'')+heroCard(l,T,lg,{k,veh,two,first:!i})).join('');
+  let btns='';
+  if(k==='c') btns=`<div style="padding-top:18px"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td class="st" width="50%" valign="top" style="padding:0 6px 0 0">${mBtn(T.btn.pdf,'#','pdf',true)}</td><td class="st st2" width="50%" valign="top" style="padding:0 0 0 6px">${mBtn(T.btn.ics,'#','ics',false)}</td></tr></table></div>`;
+  if(k==='q') btns=`<div style="padding-top:18px">${mBtn(T.btn.book(mshort(pay.online,lg)),opts.quoteUrl||'#','quote',true)}</div>${opts.expiresAt?`<div style="${MFF}font-size:14px;line-height:20px;color:#5E6D65;text-align:center;padding-top:8px">${mesc(T.btn.valid(new Date(opts.expiresAt).toLocaleDateString(MLOC[lg],{day:'numeric',month:'long'})))}</div>`:''}`;
+  const S=T.sec, R=T.rows;
+  let blocks='';
+  if(k==='c'||k==='r'){
+    const lines=legs.map((l,i)=>{ const t=l.air?S.air+(l.flight?S.follow:''):T.pv.at(l.sa||l.a); return (two?`${i?S.back:S.go}`:'')+t; });
+    blocks+=mSec(mH(S.where)+`<div style="${MFF}font-size:15px;line-height:23px;color:#1B2B23;">${lines.map(mesc).join('<br>')}<div style="${MFF}font-size:14px;line-height:20px;color:#5E6D65;padding-top:10px">${anyAir?S.noSee:S.callAny}</div><a href="tel:+34937678571" style="${MFF}font-size:19px;line-height:27px;font-weight:600;color:#00693A;text-decoration:none;white-space:nowrap">937\u00A067\u00A085\u00A071</a></div>`);
+    if(needFlight) blocks+=mSec(mH(S.fm)+mP(mesc(S.fmt)));
+  } else if(k==='p') blocks+=mSec(mH(S.now)+mP(mesc(S.nowt)));
+  else if(k==='t') blocks+=mSec(mH(S.trd)+mP(`${mesc(S.amt)}: <b>${mesc(m2(pay.online,lg))}</b><br>${mesc(S.holder)}: <b>${mesc(MS.mail.holder)}</b><br>${S.iban}: <b style="white-space:nowrap">${mesc(MS.mail.iban)}</b><br>${mesc(S.ref)}: <b>${mesc(id)}</b><br>${mesc(S.trt)}`));
+  else if(k==='q'){ const dp=MS.deposit*carsOf(b); if(pay.total>dp) blocks+=mSec(mH(S.carq)+mP(mesc(S.cart(mshort(dp,lg),mshort(cents(pay.total-dp),lg))))); }
+  else if((k==='x'||k==='z')&&paidAmt) blocks+=mSec(mH(S.rf)+mP(mesc(S.rft)));
+  if(k!=='x'&&k!=='z') blocks+=mSec(mH(R.trip)+mTbl(tripRows(b,lg,legs)));
+  if(pay){ const rows=[[two?R.rt:R.tripr,m2(pay.total,lg)]]; let bx;
+    if(dep){ rows.push([R.depn+(pay.cars>1?` ×${pay.cars}`:''),m2(pay.online,lg)]); bx=mBox(R.incar,R.vat,m2(pay.car,lg)); }
+    else { if(pay.discount>0) rows.push([R.disc(pay.pct),mneg(pay.discount,lg)]); bx=mBox(k==='t'?R.totr:k==='q'?R.allon:R.tpaid,R.vat,m2(pay.online,lg)); }
+    blocks+=mSec(mH(k==='t'||k==='q'?R.yprice:R.yp)+mTbl(rows)+bx); }
+  if((k==='x'||k==='z')&&paidAmt) blocks+=mSec(mH(R.yref)+mTbl([[R.paidp,m2(paidAmt,lg)]])+mBox(R.refb,paidDep?R.refd:R.reff,m2(paidAmt,lg)));
+  if(k==='x'||k==='z') blocks+=mSec(mH(k==='x'?S.ot:S.err)+mP(`${mesc(k==='x'?S.ott:S.errt)}<br>${S.tel} ${mTel()}`));
+  else blocks+=mSec(mH(S.chg)+mP(S.chgt(mTel())));
+  const links=[]; if(k!=='q'&&k!=='x'&&k!=='z') links.push(`<a href="mailto:${mesc(MS.mail.to)}?subject=${encodeURIComponent(T.ft.chgs(id))}" style="color:#00693A">${mesc(T.ft.chg)}</a>`); links.push(`<a href="${mesc(MS.mail.helpUrl)}" target="_blank" style="color:#00693A">${mesc(T.ft.help)}</a>`);
+  const pre=`<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#F4F6F5">${mesc(preview)}${'&#847;&zwnj;&nbsp;'.repeat(60)}</div>`;
+  const html=`<!DOCTYPE html>
+<html lang="${lg}" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><meta name="format-detection" content="telephone=no,date=no,address=no"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${mesc(subject)}</title>
+<style>body{margin:0;padding:0}@media(max-width:620px){.st{display:block!important;width:100%!important;padding:0 0 10px!important}.st2{padding-bottom:0!important}.wrap{padding:0!important}.card{border:0!important}.px{padding-left:22px!important;padding-right:22px!important}}</style></head>
+<body style="margin:0;padding:0;background:#F4F6F5">
+${pre}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#F4F6F5"><tr><td align="center" class="wrap" style="padding:32px 12px">
+
+<table role="presentation" class="card" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:600px;background:#ffffff;border:1px solid #D9E0DC">
+<tr><td class="px" bgcolor="#002313" style="background:#002313;padding:18px 36px;border-bottom:2px solid #E0B400"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td width="38" valign="middle" style="width:38px">${mimg('crest','')}</td><td valign="middle" style="${MFF}font-size:15px;line-height:19px;color:#ffffff"><b style="font-weight:600">Taxi</b><br>Santa Susanna</td><td align="right" valign="middle" style="${MFF}font-size:13px;line-height:19px;color:#B9D3C6">${mesc(T.code)}<br><span style="color:#ffffff;font-weight:600">${mesc(id)}</span></td></tr></table></td></tr>
+<tr><td class="px" style="padding:0 36px"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td style="padding:26px 0"><div style="${MFF}font-size:14px;line-height:20px;font-weight:600;color:${scol[0]}"><span style="color:${scol[1]}">&#9679;</span>&nbsp; ${mesc(status)}</div><div style="${MFF}font-size:25px;line-height:32px;font-weight:600;color:#1B2B23;padding-top:8px">${mesc(title)}</div><div style="${MFF}font-size:15px;line-height:23px;color:#1B2B23;padding-top:6px">${mesc(sub)}</div></td></tr></table></td></tr>
+<tr><td class="px" style="padding:0 36px 4px">${cards}${btns}<div style="height:18px;line-height:18px;font-size:0">&nbsp;</div></td></tr>
+${blocks}
+<tr><td class="px" bgcolor="#F7F9F8" style="background:#F7F9F8;padding:0 36px 24px"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td style="border-top:1px solid #D9E0DC;padding-top:18px;${MFF}font-size:13px;line-height:20px;color:#5E6D65"><div style="padding-bottom:10px">${links.join(' &nbsp;&middot;&nbsp; ')}</div>Taxi Santa Susanna &middot; 937 67 85 71 &middot; taxisantasusanna.com<br>${mesc(T.ft.why(id))}<br><a href="${mesc(MS.mail.privacyUrl)}" style="color:#5E6D65">${mesc(T.ft.priv)}</a> &nbsp;&middot;&nbsp; <a href="${mesc(MS.mail.legalUrl)}" style="color:#5E6D65">${mesc(T.ft.legal)}</a></td></tr></table></td></tr>
+</table>
+
+</td></tr></table></body></html>`;
+  return {kind,subject,preview,html};
+}
+const reminderOk = b => b.status!=='cancelada' && (new Date(b.date+'T'+b.time).getTime()-new Date(b.createdAt).getTime())>=24*36e5;
+function mailKinds(b,lg){
+  const T=MT[lg]; if(b.ask) return [{k:'ask',label:T.tab.ask,when:T.when.ask}];
+  const air=mailLegs(b,lg).some(l=>l.air);
+  return [{k:'p',label:T.tab.p,when:T.when.p},{k:'t',label:T.tab.t,when:T.when.t},{k:'q',label:T.tab.q,when:T.when.q},{k:'c',label:T.tab.c,when:T.when.c},
+    ...(air?[{k:'v',label:T.tab.v,when:T.when.v}]:[]),{k:'d',label:T.tab.d,when:T.when.d},{k:'r',label:T.tab.r,when:reminderOk(b)?T.when.r:T.when.rno},{k:'x',label:T.tab.x,when:T.when.x},{k:'z',label:T.tab.z,when:T.when.z}];
+}
+const mainKind = b => b.ask?'ask':b.paid?'p':b.payMethod==='Transferencia'?'t':b.quote?'q':'p';
+function ensureQuote(b){
+  if(!b.qd) return null;
+  const tok=b.quote||Array.from(b.id).map(c=>c.charCodeAt(0).toString(16)).join('');
+  const all=store.get(QUOTES_KEY)||{};
+  if(!all[tok]) writeQuote(tok,{f:b.qd.f,trip:b.qd.trip,expiresAt:Math.min(Date.now()+7*864e5,new Date(b.date+'T'+b.time).getTime()),total:grandOf(b),ids:[b.id,b.linked].filter(Boolean),done:!!b.paid,snap:b.qd.snap});
+  const d=(store.get(QUOTES_KEY)||{})[tok]||{};
+  return {url:quoteURL(tok),expiresAt:d.expiresAt};
+}
+function mailFor(b,kind,lg){ const o=kind==='q'?(ensureQuote(b)||{}):{}; return buildMail(b,kind,lg,{quoteUrl:o.url,expiresAt:o.expiresAt}); }
+
+const icsEsc = s => String(s==null?'':s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+const icsFold = line => { const enc=new TextEncoder(); if(enc.encode(line).length<=74) return line; const out=[]; let cur=''; for(const ch of line){ if(enc.encode(cur+ch).length>(out.length?73:74)){out.push(cur);cur=ch}else cur+=ch } out.push(cur); return out.join('\r\n '); };
+function buildIcs(b,lg){
+  const T=MT[lg], legs=mailLegs(b,lg), now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+  const dur=b.ask?60:legMin(b.dest,MS), p2=n=>String(n).padStart(2,'0');
+  const stamp=(iso,time,plus)=>{ const [h,m]=time.split(':').map(Number); const t=h*60+m+(plus||0); const d=new Date(iso+'T12:00'); d.setDate(d.getDate()+Math.floor(t/1440)); const mm=((t%1440)+1440)%1440; return `${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(Math.floor(mm/60))}${p2(mm%60)}00`; };
+  const ev=legs.map((l,i)=>{ const pickup=l.sa||l.a, place=l.air?`${l.a}`:pickup;
+    const desc=[`${T.code}: ${b.id}`,`${l.a} → ${l.b}`,l.air?T.sec.air+(l.flight?` (${l.flight})`:''):T.pv.at(pickup),`${T.sec.tel} 937 67 85 71`].join('\n');
+    return ['BEGIN:VEVENT',`UID:${b.id}-${i+1}@taxisantasusanna.com`,`DTSTAMP:${now}`,`DTSTART;TZID=Europe/Madrid:${stamp(l.date,l.time)}`,`DTEND;TZID=Europe/Madrid:${stamp(l.date,l.time,dur)}`,
+      `SUMMARY:${icsEsc(`Taxi Santa Susanna: ${l.a} → ${l.b}`)}`,`LOCATION:${icsEsc(place)}`,`DESCRIPTION:${icsEsc(desc)}`,'END:VEVENT'].join('\r\n'); });
+  const tz=['BEGIN:VTIMEZONE','TZID:Europe/Madrid','BEGIN:DAYLIGHT','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','TZNAME:CEST','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','TZNAME:CET','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','END:STANDARD','END:VTIMEZONE'].join('\r\n');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Taxi Santa Susanna//Reservas//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH',tz,...ev,'END:VCALENDAR'].join('\r\n').split('\r\n').map(icsFold).join('\r\n')+'\r\n';
+}
+function mDownload(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500); }
+const downloadIcs = (b,lg) => mDownload(new Blob([buildIcs(b,lg)],{type:'text/calendar;charset=utf-8'}),`reserva-${b.id}.ics`);
+
 function MailBox({id,title,icon:Icn,meta,txt,note,copy}){
   const [copied,setCopied]=useState('');
   const doCopy=async()=>{let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
@@ -1400,11 +1656,128 @@ function MailBox({id,title,icon:Icn,meta,txt,note,copy}){
     {note&&<p className="mt-1 text-[13px] text-muted">{note}</p>}
   </section>;
 }
-function EmailCliente({b,bookings}){
+let JSPDF_P = null;
+function loadJsPdf(){
+  if(window.jspdf&&window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+  if(!JSPDF_P) JSPDF_P=new Promise((res,rej)=>{
+    const urls=['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js']; let i=0;
+    const next=()=>{ if(i>=urls.length){JSPDF_P=null;return rej(new Error('jspdf'))}
+      const s=document.createElement('script'); s.src=urls[i++]; s.onload=()=>window.jspdf?res(window.jspdf.jsPDF):next(); s.onerror=()=>{s.remove();next()}; document.head.appendChild(s); };
+    next(); });
+  return JSPDF_P;
+}
+const PT = {
+  es:{by:n=>`Reserva de ${n}`,meet:'Punto de encuentro',air:'Llegadas de la terminal de tu vuelo, con un cartel con tu nombre',airShort:'en llegadas, con un cartel con tu nombre',noSee:'¿No nos ves? Llámanos',pm:'Forma de pago',discp:p=>`Descuento online (${p} %)`,chg:'Gratis hasta 3 horas antes. Llámanos o responde al correo de tu reserva.',foot:'Justificante de reserva. No es una factura.',dep:x=>`Confirmada · ${x} por pagar en el coche`,priceMail:'Te enviaremos el precio por email.'},
+  ca:{by:n=>`Reserva de ${n}`,meet:'Punt de trobada',air:'Arribades de la terminal del teu vol, amb un cartell amb el teu nom',airShort:'a arribades, amb un cartell amb el teu nom',noSee:'No ens veus? Truca\'ns',pm:'Forma de pagament',discp:p=>`Descompte en línia (${p} %)`,chg:'Gratis fins a 3 hores abans. Truca\'ns o respon al correu de la teva reserva.',foot:'Justificant de reserva. No és una factura.',dep:x=>`Confirmada · ${x} per pagar al cotxe`,priceMail:'T\'enviarem el preu per email.'},
+  en:{by:n=>`Booking for ${n}`,meet:'Meeting point',air:'Arrivals at your flight\'s terminal, with a sign with your name',airShort:'in arrivals, with a sign with your name',noSee:'Can\'t find us? Call us',pm:'Payment method',discp:p=>`Online discount (${p}%)`,chg:'Free up to 3 hours before. Call us or reply to your booking email.',foot:'Booking confirmation. This is not an invoice.',dep:x=>`Confirmed · ${x} to pay in the car`,priceMail:'We will email you the price.'},
+};
+const pdfSafe = s => String(s==null?'':s).normalize('NFC').replace(/−/g,'-').replace(/[→➔]/g,'>').replace(/[  ]/g,' ').replace(/[^ -~ -ÿ€–—‘’“”•…]/g,'?');
+async function buildPdf(b,lg){
+  const J=await loadJsPdf(); await MP_READY;
+  const doc=new J({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+  doc.setProperties({title:`${MT[lg].code} ${b.id}`,subject:'Taxi Santa Susanna',creator:'Taxi Santa Susanna'});
+  const T=MT[lg], P=PT[lg], R=T.rows, legs=mailLegs(b,lg), two=legs.length>1;
+  const X=20, W=170, BOT=297-12-12, MM=0.3528;
+  const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+  const fill=h=>doc.setFillColor(...hex(h)), ink=h=>doc.setTextColor(...hex(h)), stroke=h=>doc.setDrawColor(...hex(h));
+  const lh=sz=>sz*MM*1.38;
+  const font=(sz,bold,col)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(sz);ink(col||'#1B2B23')};
+  const nsp=s=>pdfSafe(s).replace(/\s+(\([^)]*\))$/,(m,p)=>' '+p.replace(/ /g,' '));
+  const lines=(s,w,sz,bold)=>{font(sz,bold);return doc.splitTextToSize(nsp(s),w)};
+  const put=(s,x,y,sz,bold,col,align)=>{font(sz,bold,col);doc.text(pdfSafe(s),x,y,{align:align||'left'})};
+  const putL=(arr,x,y,sz,bold,col,align)=>{font(sz,bold,col);arr.forEach((l,i)=>doc.text(l,x,y+i*lh(sz),{align:align||'left'}))};
+  const img=(k,x,y,h)=>{ if(!MP[k]) return 0; const s=MP_SIZE[k], w=h*s[0]/s[1]; doc.addImage(MP[k],'PNG',x,y,w,h); return w; };
+  const imgW=(k,h)=>{const s=MP_SIZE[k]||[1,1];return h*s[0]/s[1]};
+  const pay=b.ask?null:(b.pay||scenPay(b,'full')), dep=!!pay&&pay.plan==='deposit', tr=b.payMethod==='Transferencia';
+  let stText,stCol='#00693A',dotCol='#00693A';
+  if(b.status==='cancelada'){stText=T.st.z;stCol='#8F1D13';dotCol='#B42318'}
+  else if(b.ask){stText=T.st.ask;stCol='#7A5B00';dotCol='#E0B400'}
+  else if(dep){stText=P.dep(mshort(pay.car,lg));stCol='#7A5B00';dotCol='#E0B400'}
+  else if(!b.paid&&tr){stText=T.st.tr;stCol='#7A5B00';dotCol='#E0B400'}
+  else if(!b.paid){stText=T.st.q;stCol='#7A5B00';dotCol='#E0B400'}
+  else stText=T.st.paid;
+  const header=()=>{ fill('#002313'); doc.rect(0,0,210,25,'F'); fill('#E0B400'); doc.rect(0,25,210,0.6,'F');
+    if(MP.crest) doc.addImage(MP.crest,'PNG',X,7.4,7.4,9.9);
+    put('Taxi',X+10.6,11.4,11,true,'#FFFFFF'); put('Santa Susanna',X+10.6,16.6,11,false,'#FFFFFF');
+    put(T.code,X+W,11.4,9,false,'#B9D3C6','right'); put(b.id,X+W,16.6,11,true,'#FFFFFF','right'); };
+  const footer=()=>{ const n=doc.getNumberOfPages(); for(let i=1;i<=n;i++){ doc.setPage(i); stroke('#D9E0DC'); doc.setLineWidth(0.25); doc.line(X,297-12-6,X+W,297-12-6);
+      put('Taxi Santa Susanna · taxisantasusanna.com',X,297-12-1.5,9,false,'#5E6D65'); put(P.foot,X+W,297-12-1.5,9,false,'#5E6D65','right'); } };
+  let y=0;
+  const ensure=h=>{ if(y+h>BOT){ doc.addPage(); header(); y=25.6+8; } };
+  header(); y=25.6+10;
+  put(P.by(((b.name||'').trim().split(/\s+/)[0])||''),X,y+4,18,true); 
+  { font(10,true,stCol); const w=doc.getTextWidth(pdfSafe(stText)); put(stText,X+W,y+3.4,10,true,stCol,'right'); fill(dotCol); doc.circle(X+W-w-3.2,y+2.4,1.1,'F'); }
+  y+=12;
+  legs.forEach((l,i)=>{
+    const subL=[l.sa&&l.sa+(l.aOwn?` (${T.hero.own})`:''), !l.sa&&l.flight?`${R.flight} ${l.flight}`:''].filter(Boolean).join(''), subR=l.sb?l.sb+(l.bOwn?` (${T.hero.own})`:''):'';
+    const NW=52, a1=lines(l.a,NW,10,true), a2=subL?lines(subL,NW,9):[], b1=lines(l.b,NW,10,true), b2=subR?lines(subR,NW,9):[];
+    const hL=a1.length*lh(10)+a2.length*lh(9), hR=b1.length*lh(10)+b2.length*lh(9), namesH=Math.max(hL,hR);
+    const rowH=9, rightH=rowH+3+namesH, leftH=4.5+5.2+10, cardH=11+Math.max(rightH,leftH);
+    ensure(cardH+4);
+    fill('#F0F6F2'); stroke('#D5E4DB'); doc.setLineWidth(0.25); doc.roundedRect(X,y,W,cardH,2.6,2.6,'FD');
+    const cx=X+6, cy=y+5.5; const d=mdate(l.date,lg);
+    put(two?l.lab:T.hero.pick,cx,cy+3,9,false,'#5E6D65'); put(d.full,cx,cy+8.2,10,false); put(l.time,cx,cy+17,22.5,true,'#00693A');
+    const x0=X+6+48, x1=X+W-6, yb=cy+rowH;
+    const K=l.kind, inn=l.inn, left=K==='l'?'ring':inn?'i'+K+'1':'pin', right=(K==='l'||inn)?'pin':'i'+K+'2';
+    const ihL=left==='pin'||left==='ring'?4.95:5.7, ihR=right==='pin'?4.95:5.7;
+    const wl=img(left,x0,yb-ihL,ihL); const wr=imgW(right,ihR); img(right,x1-wr,yb-ihR,ihR);
+    const rx0=x0+wl+2.4, rx1=x1-wr-2.4; fill('#E0B400'); doc.rect(rx0,yb-0.5,rx1-rx0,0.5,'F');
+    fill('#E0B400'); doc.triangle(rx1,yb-0.25-1,rx1,yb-0.25+1,rx1+1.6,yb-0.25,'F');
+    const ck='c'+(mVeh((b.cars&&b.cars[0])||'Taxi')), ch={ctaxi:7,cvan:6,cvang:7.2}[ck]||7, cw=imgW(ck,ch); img(ck,rx1-5.3-cw,yb-0.5-ch,ch);
+    const ny=yb+4.6; putL(a1,x0,ny,10,true); if(a2.length) putL(a2,x0,ny+a1.length*lh(10),9,false,'#5E6D65'); putL(b1,x1,ny,10,true,'#1B2B23','right'); if(b2.length) putL(b2,x1,ny+b1.length*lh(10),9,false,'#5E6D65','right');
+    y+=cardH+4; });
+  { const parts=legs.map((l,i)=>{ const t=l.air?(two?P.airShort:P.air):(l.sa||l.a); return (two?`${i?T.sec.back:T.sec.go}`:'')+t; });
+    const anyAir=legs.some(l=>l.air), tw=76, ln=parts.flatMap(p=>lines(p,tw,10,false)); const h=4+Math.max(ln.length*lh(10),10)+6; ensure(h);
+    put(P.meet,X+6,y+4+3.4,10,true); putL(ln,X+6+48,y+4+3.4,10,false); put(anyAir?P.noSee:T.sec.callAny,X+W-6,y+4+3.4,9,false,'#5E6D65','right'); put('937 67 85 71',X+W-6,y+4+8.6,11,true,'#1B2B23','right');
+    stroke('#D9E0DC'); doc.setLineWidth(0.25); doc.line(X,y+h,X+W,y+h); y+=h; }
+  { const CW=77, GAP=16, rx=X+CW+GAP;
+    const rowsL=tripRows(b,lg,legs);
+    const rowsR=[]; let box=null;
+    if(pay){ const m=b.payMethod?tt(b.payMethod,lg):(b.paid?tt('Tarjeta',lg):''); if(m) rowsR.push([P.pm,m]);
+      rowsR.push([two?R.rt:R.tripr,m2(pay.total,lg)]);
+      if(dep){ rowsR.push([R.depn+(pay.cars>1?` x${pay.cars}`:''),m2(pay.online,lg)]); box=[R.incar,m2(pay.car,lg)]; }
+      else { if(pay.discount>0) rowsR.push([P.discp(pay.pct),mneg(pay.discount,lg)]); box=[b.paid?R.tpaid:tr?R.totr:R.allon,m2(pay.online,lg)]; } }
+    const meas=rows=>{ font(10,false); const dw=Math.min(46,Math.max(16,...rows.filter(([k,v])=>String(v).length<=20).map(([k,v])=>doc.getTextWidth(nsp(v))+1))), lw=CW-dw-3;
+      return rows.map(([k,v])=>{ const blk=String(v).length>20; const kl=lines(k,blk?CW:lw,10,false), vl=lines(v,blk?CW:dw,10,false); return {k,v,blk,kl,vl,h:(blk?(kl.length+vl.length)*lh(10)+0.6:Math.max(kl.length,vl.length)*lh(10))+2.6}; }); };
+    const mL=meas(rowsL), mR=meas(rowsR);
+    const hRows=m=>m.reduce((a,r)=>a+r.h,0);
+    const hL=6+hRows(mL), hR=6+hRows(mR)+(box?10+6+4+4.5:0)+(!pay?lh(10)*2:0), h=Math.max(hL,hR)+8; ensure(h);
+    const draw=(m,x,title)=>{ put(title,x,y+8+3.2,10,true); let yy=y+8+6; m.forEach(r=>{ if(r.blk){ putL(r.kl,x,yy+3.3,10,false,'#5E6D65'); putL(r.vl,x,yy+3.3+r.kl.length*lh(10)+0.6,10,false,'#1B2B23'); } else { putL(r.kl,x,yy+3.3,10,false,'#5E6D65'); putL(r.vl,x+CW,yy+3.3,10,false,'#1B2B23','right'); } yy+=r.h; }); return yy; };
+    draw(mL,X,R.trip); 
+    if(pay){ const yy=draw(mR,rx,R.yp); if(box){ fill('#F0F6F2'); doc.roundedRect(rx,yy+1.5,CW,10,2,2,'F'); put(box[0],rx+3.5,yy+1.5+6.6,10,true); put(box[1],rx+CW-3.5,yy+1.5+6.9,15,true,'#00693A','right'); put(R.vat,rx,yy+1.5+10+4.2,9,false,'#5E6D65'); } }
+    else putL(lines(P.priceMail,CW,10,false),rx,y+8+6+3.3,10,false,'#1B2B23');
+    y+=h; }
+  { const ln=lines(P.chg,W,10,false), h=6+3.6+ln.length*lh(10)+2; ensure(h); put(T.sec.chg,X,y+6+3.2,10,true); putL(ln,X,y+6+3.2+5.4,10,false); y+=h; }
+  footer();
+  return doc;
+}
+async function downloadPdf(b,lg){ const doc=await buildPdf(b,lg); mDownload(doc.output('blob'),`reserva-${b.id}.pdf`); }
+
+function MailFrame({html,title,onAct}){
+  const ref=useRef(null), act=useRef(onAct); act.current=onAct; const [h,setH]=useState(640);
+  const raf=useRef(0); const fit=()=>{cancelAnimationFrame(raf.current); raf.current=requestAnimationFrame(()=>{try{const d=ref.current.contentDocument; if(d&&d.documentElement) setH(p=>{const n=Math.ceil(d.documentElement.scrollHeight); return Math.abs(n-p)>1?n:p})}catch(e){}})};
+  useEffect(()=>{addEventListener('resize',fit);return()=>removeEventListener('resize',fit)},[]);
+  const load=()=>{fit(); try{const d=ref.current.contentDocument; d.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-act]'); const k=a&&a.getAttribute('data-act'); if(k==='pdf'||k==='ics'){e.preventDefault(); act.current&&act.current(k)}}); d.querySelectorAll('img').forEach(i=>i.addEventListener('load',fit))}catch(e){}};
+  return <iframe ref={ref} title={title} srcDoc={html} onLoad={load} sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" style={{height:h}} className="block w-full rounded-xl border border-line bg-white"/>;
+}
+function EmailCliente({b}){
+  const lg=MAIL_LANG(b.lang); const [ready,setReady]=useState(false); const [err,setErr]=useState('');
+  useEffect(()=>{MP_READY.then(()=>setReady(true))},[]);
+  const main=mainKind(b), [sel,setSel]=useState(main); const kinds=useMemo(()=>mailKinds(b,lg),[b,lg]);
   if(!b.email) return <p className="rounded-2xl border border-dashed border-line p-3 text-[14px] text-muted">{tt('Sin email del cliente: no se le envía confirmación.')}</p>;
-  const m=clientEmail(b,bookings);
-  return <MailBox id={'email-cliente-'+b.id} title={tt('Email al cliente')} icon={I.Mail} meta={[[tt('Para'),m.to],[tt('Asunto'),m.subject],[tt('Idioma'),m.lang]]} txt={m.body}
-    note={tt('Se envía en el idioma en que se ha hecho la reserva (castellano, català o English).')}/>;
+  const m=ready?mailFor(b,sel,lg):null, cur=kinds.find(x=>x.k===sel)||kinds[0];
+  const onAct=async k=>{ setErr(''); try{ if(k==='ics') downloadIcs(b,lg); else await downloadPdf(b,lg) }catch(e){ setErr(tt('No se ha podido crear el PDF. Inténtalo otra vez o llámanos al 937 67 85 71.')) } };
+  return <section aria-labelledby={'email-cliente-'+b.id} className="rounded-2xl border border-line bg-surface p-4" id="f-email-cliente">
+    <h3 id={'email-cliente-'+b.id} className="mb-2 flex items-center gap-2 font-bold"><I.Mail size={18}/>{tt('Email al cliente')}</h3>
+    {m&&<dl className="mb-3 grid gap-1 text-[14px]">{[[tt('Para'),b.email],[tt('Asunto'),m.subject],[tt('Vista previa'),m.preview],[tt('Idioma'),MAIL_TXT[lg].lang]].map(([k,v])=><div key={k} className="flex gap-2"><dt className="shrink-0 text-muted">{k}:</dt><dd className="min-w-0 break-words font-semibold" data-mail={k}>{v}</dd></div>)}</dl>}
+    {m&&<MailFrame key={sel} html={m.html} title={m.subject} onAct={onAct}/>}
+    {err&&<p role="alert" className="mt-2 text-[14px] font-semibold text-bad">{err}</p>}
+    {kinds.length>1&&<details className="mt-3 rounded-xl border border-line p-3" id="f-otros-correos"><summary className="min-h-[44px] cursor-pointer py-2.5 text-[15px] font-bold">{tt('Ver los otros correos')}</summary>
+      <p className="mb-2 text-[14px] text-muted">{tt('Con los datos de esta misma reserva. La demostración no envía nada.')}</p>
+      <div className="flex flex-wrap gap-2">{kinds.map(x=><button type="button" key={x.k} data-mail-kind={x.k} aria-pressed={sel===x.k} onClick={()=>setSel(x.k)} className={`min-h-[44px] rounded-full border px-4 text-[14px] font-semibold ${sel===x.k?'border-brand bg-brandsoft text-brandink':'border-line bg-surface hover:border-brand'}`}>{x.label}</button>)}</div>
+      {cur&&<p className="mt-2 text-[14px] text-muted" data-mail-when>{cur.when}</p>}</details>}
+    <p className="mt-2 text-[13px] text-muted">{tt('Se envía en el idioma en que se ha hecho la reserva (castellano, català o English).')}</p>
+  </section>;
 }
 
 const LogoVisa=()=><svg viewBox="0 7.4 24 9.2" className="h-[15px] w-auto" role="img" aria-label="Visa"><path fill="#1A1F71" d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z"/></svg>;
@@ -1454,6 +1827,7 @@ function QuoteSent({sent,onNew}){
         <button type="button" onClick={copy} className="flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 font-bold hover:border-brand"><I.Copy size={16}/><span aria-live="polite">{copied?tx.copied:tx.copyLink}</span></button>
       </div>
     </div>
+    {sent.b&&<EmailCliente b={sent.b}/>}
     <div className="rounded-2xl border-2 border-dashed border-brand bg-brandsoft p-4 text-[15px]">{tx.demoLink} <a className="font-semibold underline underline-offset-2" href={quoteURL(sent.token,true)}>{tx.seeExpired}</a></div>
     <button type="button" onClick={onNew} className="h-12 rounded-full border border-line bg-surface font-bold hover:border-brand">{tx.newOne}</button>
   </div>;
@@ -1517,7 +1891,7 @@ function Confirmation({b,onNew,bookings,settings}){
       </div>
     </div>
     <div className="rounded-2xl border-2 border-dashed border-brand bg-brandsoft p-4 text-[15px]"><b>{tt('Demostración:')}</b> {tt('en el mismo momento se envían estos dos emails. El de la central va siempre en castellano.')}</div>
-    <EmailCliente b={b} bookings={bookings}/>
+    <EmailCliente b={b}/>
     <EmailCentral b={b} bookings={bookings} settings={settings}/>
     <button onClick={onNew} className="h-12 rounded-full border border-line bg-surface font-bold hover:border-brand">{tx.newOne}</button>
   </div>;
@@ -1535,18 +1909,18 @@ function ThemeSwitch({theme,setTheme,compact}){
 function TrustBlock(){
   const cards=[[I.Tag,tt('Precio fijo'),tt('Peajes incluidos, sin sorpresas ni taxímetro')],[I.CarSide,tt('Taxi grande'),tt('Vans de hasta 8 plazas')],[I.ShieldOk,tt('Seguridad niños'),tt('Sillitas y elevadores infantiles')],[I.Lock,tt('Pago seguro'),tt('Tarjeta, Bizum, Apple Pay, Google Pay…')]];
   const shadow='0 4px 16px rgba(0,143,76,.06)';
-  return <section id="f-garantia" aria-labelledby="incluye-t" className="mb-5 lg:mb-6">
+  return <section id="f-garantia" aria-labelledby="incluye-t" className="mb-3 lg:mb-6">
     <h2 id="incluye-t" className="mb-3 text-center text-[15px] font-extrabold uppercase tracking-[.06em] text-brandink max-lg:sr-only">{tt('Qué incluye tu reserva')}</h2>
-    <div className="trust-cards-grid grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-6">
-      <div className="col-span-2 overflow-hidden rounded-[14px] border md:col-span-4 xl:col-span-2" style={{borderColor:'rgba(243,200,0,.45)',boxShadow:shadow}}>
-        <div className="px-4 py-2 text-[14px] font-black uppercase tracking-[2.5px] text-[#002313] md:px-[18px]" style={{background:'linear-gradient(90deg,#F3C800,#FFD940)'}}>{tt('Garantía reserva web')}</div>
-        <div className="grid grid-cols-1 gap-y-2 px-4 py-3 text-white md:grid-cols-[1fr_auto_1fr] md:gap-x-6 md:px-[18px] md:py-[18px] xl:grid-cols-1 xl:gap-y-3" style={{background:'linear-gradient(135deg,#002313 0%,#004726 55%,#006435 100%)'}}>
+    <div className="trust-cards-grid grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3 xl:grid-cols-6">
+      <div className="col-span-2 flex flex-col overflow-hidden rounded-[14px] border md:col-span-4 xl:col-span-2" style={{borderColor:'rgba(243,200,0,.45)',boxShadow:shadow}}>
+        <div className="px-4 py-1.5 text-[14px] font-black uppercase tracking-[2.5px] text-[#002313] md:px-[18px] md:py-2" style={{background:'linear-gradient(90deg,#F3C800,#FFD940)'}}>{tt('Garantía reserva web')}</div>
+        <div className="grid flex-1 grid-cols-1 gap-y-1.5 px-4 py-2.5 text-white md:grid-cols-[1fr_auto_1fr] md:gap-x-6 md:px-[18px] md:py-[18px] xl:grid-cols-1 xl:gap-y-3" style={{background:'linear-gradient(135deg,#002313 0%,#004726 55%,#006435 100%)'}}>
           <div><h3 className="text-[15px] font-bold md:text-[18px]"><span aria-hidden="true" className="mr-1 text-[#FFD940]">✓</span>{tt('Modifica o cancela sin cargos')}</h3><p className="mt-1 text-[13px] leading-snug text-white/90 md:text-[15px]">{tt('Hasta')} <b className="text-[#FFD940]">{tt('3h antes')}</b> {tt('sin penalización.')}</p></div>
           <div aria-hidden="true" className="h-px w-full bg-gradient-to-r from-white/25 to-transparent md:h-auto md:w-px md:self-stretch md:bg-white/25 xl:h-px xl:w-full xl:self-auto xl:bg-gradient-to-r xl:from-white/25 xl:to-transparent"/>
           <div><h3 className="text-[15px] font-bold md:text-[18px]"><span aria-hidden="true" className="mr-1 text-[#FFD940]">✓</span>{tt('Garantía de servicio')}</h3><p className="mt-1 text-[13px] leading-snug text-white/90 md:text-[15px]">{tt('Si te fallamos, te devolvemos el')} <b className="text-[#FFD940]">150&nbsp;%</b> {tt('del viaje')}</p></div>
         </div>
       </div>
-      {cards.map(([Ic,t,d])=><div key={t} className="relative grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1 rounded-[14px] border bg-surface px-3 py-2.5 text-left md:flex md:flex-col md:px-[18px] md:pb-[22px] md:pt-6 md:text-center" style={{borderColor:'var(--tc-line)',boxShadow:shadow}}>
+      {cards.map(([Ic,t,d])=><div key={t} className="relative grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-0.5 rounded-[14px] border bg-surface px-3 py-2 text-left md:flex md:flex-col md:px-[18px] md:pb-[22px] md:pt-6 md:text-center" style={{borderColor:'var(--tc-line)',boxShadow:shadow}}>
         <span aria-hidden="true" className="absolute left-0 top-0 hidden h-[3px] w-[40%] md:block" style={{background:'linear-gradient(90deg,#008F4C,#F3C800)'}}/>
         <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full md:h-[72px] md:w-[72px] md:border-[1.5px] md:border-dashed" style={{'--tc-b':'var(--tc-ring)'}}>
           <span className="grid h-12 w-12 place-items-center rounded-full md:h-[60px] md:w-[60px]" style={{background:'var(--tc-circle)',color:'var(--tc-ico)'}}><Ic size={28} strokeWidth={2}/></span></span>
