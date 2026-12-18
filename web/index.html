@@ -759,6 +759,7 @@ const I18N = {'Ver los otros correos':['Veure els altres correus','See the other
   'Haz una reserva como si fueras un cliente. No se cobra nada.':['Fes una reserva com si fossis un client. No es cobra res.','Make a booking as if you were a customer. Nothing is charged.'],
   'Esto es una demostración.':['Això és una demostració.','This is a demo.'],
   'Entendido':['Entesos','Got it'],
+  'Llamar al 937 67 85 71':['Truca al 937 67 85 71','Call 937 67 85 71'],
   'Taxi Santa Susanna · Propuesta formulario de reservas':['Taxi Santa Susanna · Proposta de formulari de reserves','Taxi Santa Susanna · Booking form proposal']};
 const tt = (x, lg=LANG) => { if(lg==='es') return x; const r=I18N[x]; return r ? r[lg==='ca'?0:1] : x; };
 const PLACES = {'Aeropuerto Barcelona-El Prat':['Aeroport Barcelona-El Prat','Barcelona-El Prat Airport'],
@@ -1939,7 +1940,7 @@ function ClientSite({settings,bookings,onCreate,theme,setTheme}){
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 py-2 sm:py-3" style={pad}>
         <div className="flex items-center gap-2.5"><img src={LOGO_CREST} alt="" className="h-10 w-auto sm:h-12"/>
           <div className="leading-tight"><div className="max-lg:text-[18px] text-[17px] font-bold sm:text-[19px]">Taxi</div><div className="text-[15px] font-medium sm:text-[15px]">Santa Susanna</div></div></div>
-        <div className="flex items-center gap-2 sm:gap-3"><a id="f-ayuda" href="tel:+34937678571" className="flex min-h-[44px] flex-col justify-center rounded-lg px-1.5 text-right leading-tight text-white hover:text-[#FFD940]"><span className="text-[13px] text-white/80 sm:text-[12px]">{tt('¿Dudas?')}</span><span className="whitespace-nowrap text-[15px] font-bold tnum">937 67 85 71</span></a><div className="text-ink"><ThemeSwitch theme={theme} setTheme={setTheme} compact/></div></div>
+        <div className="flex items-center gap-2 sm:gap-3"><a id="f-ayuda" href="tel:+34937678571" aria-label={tt('Llamar al 937 67 85 71')} className="flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/35 bg-transparent text-white hover:border-[#F3C800] focus-visible:border-[#F3C800] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3C800] max-[419px]:w-11 min-[420px]:px-4 min-[420px]:py-2"><span className="text-[#F3C800]"><I.Phone/></span><span className="whitespace-nowrap text-[15px] font-semibold tnum max-[419px]:sr-only">937 67 85 71</span></a><div className="text-ink"><ThemeSwitch theme={theme} setTheme={setTheme} compact/></div></div>
       </div>
     </header>
     <main>
