@@ -673,7 +673,6 @@ const I18N = {'Ver los otros correos':['Veure els altres correus','See the other
   'Ahorras {e} (−{p} %)':['Estalvies {e} (−{p} %)','You save {e} (−{p}%)'],
   'Ahorras {e} pagando ahora con tarjeta o Bizum':['Estalvies {e} pagant ara amb targeta o Bizum','You save {e} paying now by card'],
   'Peajes incluidos, sin sorpresas ni taxímetro':['Peatges inclosos, sense sorpreses ni taxímetre','Tolls included, no surprises, no meter'],
-  'Sin descuento':['Sense descompte','No discount'],
   'Depósito':['Dipòsit','Deposit'],
   '{d} ahora':['{d} ara','{d} now'],
   'Y {r} en el coche. Sin descuento.':['I {r} al cotxe. Sense descompte.','And {r} in the car. No discount.'],
@@ -1270,11 +1269,11 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
         <legend className="mb-2 text-[15px] font-semibold text-ink max-sm:sr-only">{tx.howPay}</legend>
         <div className="grid gap-2">
           {[['full',discountText(tt('Tarjeta, Bizum, Google Pay, Apple Pay o transferencia'),transferOk),money(full.online),full.pct?tt('Ahorras {e} (−{p} %)').replace('{e}',money(full.discount)).replace('{p}',full.pct):tx.payFullPlain],
-            ['paypal','PayPal',money(cents(q.total)),tt('Sin descuento')],
+            ['paypal','PayPal',money(cents(q.total)),''],
             ...(canDeposit?[['deposit',tt('Depósito'),tt('{d} ahora').replace('{d}',money(depTotal)),(nCars>1?tt('{n} coches × {d} por coche.').replace('{n}',nCars).replace('{d}',money(settings.deposit))+' ':'')+tt('Y {r} en el coche. Sin descuento.').replace('{r}',money(cents(q.total-depTotal)))]]:[])].map(([k,l,amt,sub])=>
             <label key={k} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 ${plan===k?'border-brand bg-brandsoft':'border-line hover:border-brand'}`}>
               <input type="radio" name="f-plan" id={'f-plan-'+k} checked={plan===k} onChange={()=>set('plan',k)} className="mt-1 h-5 w-5 shrink-0 accent-[var(--brand-strong)]"/>
-              <span className="min-w-0 flex-1"><span className="flex items-baseline justify-between gap-x-3"><b className="min-w-0 text-[15px]">{l}</b><b className="shrink-0 text-[15px] tnum">{amt}</b></span><span className="mt-0.5 block text-[13px] text-ink">{sub}</span></span>
+              <span className="min-w-0 flex-1"><span className="flex items-baseline justify-between gap-x-3"><b className="min-w-0 text-[15px]">{l}</b><b className="shrink-0 text-[15px] tnum">{amt}</b></span>{sub&&<span className="mt-0.5 block text-[13px] text-ink">{sub}</span>}</span>
             </label>)}
         </div>
       </fieldset>}
