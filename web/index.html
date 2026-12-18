@@ -82,7 +82,7 @@ const L = window.LucideReact || {};
 const Ico = (name) => (props) => { const C = L[name]; return C ? <C size={18} strokeWidth={2} aria-hidden="true" {...props}/> : null; };
 const I = {
   Plus:Ico('Plus'),Minus:Ico('Minus'),Search:Ico('Search'),Swap:Ico('ArrowUpDown'),Pin:Ico('MapPin'),Flag:Ico('Flag'),Plane:Ico('PlaneLanding'),
-  Cal:Ico('CalendarDays'),Clock:Ico('Clock'),Users:Ico('Users'),Lug:Ico('Luggage'),Baby:Ico('Baby'),Wheel:Ico('Accessibility'),Tag:Ico('Tag'),CarSide:Ico('Car'),ShieldOk:Ico('ShieldCheck'),Globe:Ico('Globe'),Paw:Ico('PawPrint'),
+  Cal:Ico('CalendarDays'),Clock:Ico('Clock'),Users:Ico('Users'),Lug:Ico('Luggage'),Backpack:Ico('Backpack'),Package:Ico('Package'),Baby:Ico('Baby'),Wheel:Ico('Accessibility'),Tag:Ico('Tag'),CarSide:Ico('Car'),ShieldOk:Ico('ShieldCheck'),Globe:Ico('Globe'),Paw:Ico('PawPrint'),
   Stop:Ico('MapPinPlus'),Car:Ico('CarTaxiFront'),Van:Ico('Bus'),Card:Ico('CreditCard'),Wallet:Ico('Wallet'),Cash:Ico('Banknote'),
   Check:Ico('Check'),CheckC:Ico('CircleCheck'),X:Ico('X'),Msg:Ico('MessageCircle'),Phone:Ico('Phone'),Mail:Ico('Mail'),Copy:Ico('Copy'),Dash:Ico('LayoutDashboard'),
   List:Ico('ClipboardList'),Route:Ico('Route'),Contacts:Ico('UserRound'),Sliders:Ico('SlidersHorizontal'),NewB:Ico('SquarePen'),Alert:Ico('TriangleAlert'),
@@ -1185,11 +1185,11 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
       {(errors.lug||hint('#f-sin-equipaje'))&&<p className="mt-2 text-[13px] font-semibold text-bad" role="alert">{errors.lug||hint('#f-sin-equipaje')}</p>}
       <p className="mb-1 mt-3 text-[15px] text-muted">{tx.lugQ}</p>
       {[{id:'h',label:tx.hand},...MALETAS.map(m=>({id:m.id,label:tt('Maleta '+m.name.toLowerCase()),dims:m.dims}))].map(m=><div key={m.id} className="flex min-h-[52px] items-center justify-between gap-3 border-b border-line py-1 last:border-b-0">
-        <div className="flex min-w-0 items-center gap-3"><span className="text-muted"><I.Lug/></span><div className="min-w-0"><div className="font-semibold leading-snug">{m.label}</div>{m.dims&&<div className="text-[13px] leading-snug text-muted tnum">{m.dims}</div>}</div></div>
+        <div className="flex min-w-0 items-center gap-3"><span className="text-muted">{m.id==='h'?<I.Backpack/>:<I.Lug/>}</span><div className="min-w-0"><div className="font-semibold leading-snug">{m.label}</div>{m.dims&&<div className="text-[13px] leading-snug text-muted tnum">{m.dims}</div>}</div></div>
         <Stepper id={'f-mal-'+m.id} label={m.label.toLowerCase()} value={f.luggage[m.id]} max={60} onChange={v=>{set('luggage',{...f.luggage,[m.id]:v});if(f.noLug)set('noLug',false)}}/>
       </div>)}
       {[OTRO].map(e=><div key={e.id} data-extra={e.id} className="flex min-h-[52px] items-center justify-between gap-3 border-b border-line py-1 last:border-b-0">
-        <div className="flex min-w-0 items-center gap-3"><span className="text-muted"><I.Lug/></span><div className="min-w-0"><div className="font-semibold leading-snug">{tt(e.name)}</div><div className="text-[13px] leading-snug text-muted">{e.price?`${eur(e.price)} · `:''}{tt(e.hint)}</div></div></div>
+        <div className="flex min-w-0 items-center gap-3"><span className="text-muted"><I.Package/></span><div className="min-w-0"><div className="font-semibold leading-snug">{tt(e.name)}</div><div className="text-[13px] leading-snug text-muted">{e.price?`${eur(e.price)} · `:''}{tt(e.hint)}</div></div></div>
         <Stepper id={'f-ex-'+e.id} label={tt(e.name).toLowerCase()} value={f.extras[e.id]||0} max={e.max} onChange={v=>{set('extras',{...f.extras,[e.id]:v});if(f.noLug)set('noLug',false);if(e.id==='otro'&&!v)set('otroTxt','')}}/>
       </div>)}
       {f.extras.otro>0&&<div className="mt-2" data-err={errors.otro?1:0}><label htmlFor="f-otro-txt" className="mb-1 block text-[15px] font-semibold">{tt('¿Qué es?')}</label>
@@ -1208,7 +1208,7 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
         const sw=(id,on,setOn,clear,title,sub,icon)=><button type="button" role="switch" id={id} aria-checked={on}
           onClick={()=>{if(on){setOn(false);clear()}else setOn(true)}}
           className={`flex min-h-[64px] w-full items-center gap-3 rounded-xl border px-3.5 py-2 text-left ${on?'border-brand bg-brandsoft':'border-line hover:border-brand'}`}>
-          <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D8EEE4] text-[#007A41]"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg></span>
+          <span aria-hidden="true" className="shrink-0 text-muted">{icon}</span>
           <span className="min-w-0 flex-1"><span className="block text-[15px] font-semibold">{title}</span><span className="block text-[13px] leading-snug text-muted">{sub}</span></span>
           <span aria-hidden="true" className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${on?'bg-brandstrong':'bg-[#7B8A81]'}`}><span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all ${on?'left-[22px]':'left-0.5'}`}/></span>
         </button>;
@@ -1219,18 +1219,18 @@ function BookingForm({settings:liveSettings,onCreate,bookings,onStage}){
           </div>};
         const yn=(val,key)=>[true,false].map(v=><button type="button" key={String(v)} aria-pressed={val===v} onClick={()=>set(key,val===v&&key==='petCarrier'?null:v)} className={`min-h-[44px] rounded-full px-4 font-semibold ${val===v?'bg-deep text-white':'bg-surface border border-line'}`}>{v?tx.yes:tx.no}</button>);
         return <div className="grid gap-2">
-          {sw('f-sw-ninos',kidsOn,setKidsT,()=>set('extras',zeroOf(f.extras,kids)),tt('Viajo con niños'),tt('Sillitas gratis para todas las edades'),<><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5m1-4h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6a9 9 0 0 1-17.6 0a2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1m-3 5h.01"/></>)}
+          {sw('f-sw-ninos',kidsOn,setKidsT,()=>set('extras',zeroOf(f.extras,kids)),tt('Viajo con niños'),tt('Sillitas gratis para todas las edades'),<I.Baby/>)}
           {kidsOn&&<div id="f-bloque-ninos" className="px-1">
             {!errors.chairs&&chairsLeft<=0&&chairs<=f.pax-1
               ?<div id="f-sillas-regla" aria-live="polite" className="mb-1 mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-sunken px-3 py-1.5"><span className="text-[15px] font-semibold">{tt('Sois {n}. ¿Viaja alguien más?').replace('{n}',f.pax)}</span>
                 <button type="button" id="f-anadir-persona" disabled={f.pax>=40} onClick={()=>set('pax',f.pax+1)} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-brand bg-surface px-4 text-[15px] font-bold text-ink hover:bg-brandsoft disabled:opacity-40"><I.Plus size={16}/>{tt('Añadir persona')}</button></div>
               :<p id="f-sillas-regla" data-err={errors.chairs?1:0} aria-live="polite" className={`mb-1 mt-2 text-[13px] ${errors.chairs?'font-semibold text-bad':'text-muted'}`}>{errors.chairs||(chairs>f.pax-1&&chairs>0?tx.errChairs(f.pax):tx.chairsMax(f.pax-1))}</p>}
             {kids.map(row)}</div>}
-          {sw('f-sw-mascota',petOn,setPetT,()=>setF(p=>({...p,extras:zeroOf(p.extras,pets),petCarrier:null})),tt('Viajo con mascota'),tt('Sin coste'),<><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></>)}
+          {sw('f-sw-mascota',petOn,setPetT,()=>setF(p=>({...p,extras:zeroOf(p.extras,pets),petCarrier:null})),tt('Viajo con mascota'),tt('Sin coste'),<I.Paw/>)}
           {petOn&&<div id="f-bloque-mascota" className="px-1">{pets.map(row)}
             {f.extras.mascota>0&&<div className="my-2 flex flex-wrap items-center gap-3 rounded-xl bg-sunken p-3.5 text-[15px]">
               <span className="font-semibold">{tt('¿Va en transportín?')}</span>{yn(f.petCarrier,'petCarrier')}</div>}</div>}
-          {sw('f-sw-movilidad',mobOn,setMobT,()=>setF(p=>({...p,extras:zeroOf(p.extras,mob),help:false,wheelFoldable:true})),tt('Silla de ruedas o movilidad reducida'),tt('Silla de ruedas y ayuda al subir y bajar'),<><path d="M5 13a5 5 0 0 0 8 6"/><path d="M9 11h4"/><path d="M9 8v6a1 1 0 0 0 1 1h5.256a1 1 0 0 1 .958.713l1.072 3.574a1 1 0 0 0 .958.713H19"/><circle cx="9" cy="4" r="1" fill="currentColor"/></>)}
+          {sw('f-sw-movilidad',mobOn,setMobT,()=>setF(p=>({...p,extras:zeroOf(p.extras,mob),help:false,wheelFoldable:true})),tt('Silla de ruedas o movilidad reducida'),tt('Silla de ruedas y ayuda al subir y bajar'),<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 13a5 5 0 0 0 8 6"/><path d="M9 11h4"/><path d="M9 8v6a1 1 0 0 0 1 1h5.256a1 1 0 0 1 .958.713l1.072 3.574a1 1 0 0 0 .958.713H19"/><circle cx="9" cy="4" r="1" fill="currentColor"/></svg>)}
           {mobOn&&<div id="f-bloque-movilidad" className="px-1">{mob.map(row)}
             {f.extras.ruedas>0&&<div className="my-2 flex flex-wrap items-center gap-3 rounded-xl bg-sunken p-3.5 text-[15px]">
               <span className="font-semibold">{tt('¿La silla de ruedas es plegable?')}</span>
